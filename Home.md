@@ -8,4 +8,4 @@ Welcome to the slabs-munetic wiki!
 ## 프로젝트 1팀 회의록
 title | date | content
 -|-|-
-00_정기회의 | 21/11/30 | [00_정기회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98)
+00_정기회의 | 21/11/29 | [00_정기회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98)

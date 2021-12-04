@@ -6,7 +6,7 @@ Welcome to the slabs-munetic wiki!
 프로젝트 1팀 | kunlee / jolim / chaepark
 
 ## 프로젝트 1팀 회의록
-title | date | content
+title | date | content | keyword
 -|-|-
-00_정기회의 | 21/11/29 | [00_정기회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98)
+00_정기회의 | 21/11/29 | [00_정기회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98) | #초기기획문서 #와이어프레임 #slabs-saver문서
 00_팀회의 | 21/12/01 | [00_팀회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211201%5D00_%ED%8C%80%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D)

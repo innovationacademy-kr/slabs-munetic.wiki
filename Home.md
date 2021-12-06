@@ -1,6 +1,6 @@
 Welcome to the slabs-munetic wiki!
 ## Intro
-참여기업 |MUTATION(박민재 대표님)
+참여기업 |MUTATION(박현재 대표님)
 :-|:-
 <b>멘토</b> | <b>gwangnamheo</b>
 프로젝트 1팀 | kunlee / jolim / chaepark
@@ -10,3 +10,4 @@ date | content | keyword
 -|-|-
 21-11-29 | [00_정기회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98) | #유저시나리오 <br>  #와이어프레임 <br> #slabs-saver문서
 21-12-01 | [00_팀회의_회의록](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211201%5D00_%ED%8C%80%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D) | #기능리스트 <br> #사용기술스택 <br> #기능구현일정
+21-12-06 | [01_정기회의_회의록]() | 

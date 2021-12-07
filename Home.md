@@ -11,4 +11,4 @@ date | content | keyword
 21-11-29 | [0주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211129%5D00_%EC%A0%95%EA%B8%B0-%ED%9A%8C%EC%9D%98) | #유저시나리오 <br>  #와이어프레임 <br> #slabs-saver문서
 21-12-01 | [0주차_팀회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211201%5D00_%ED%8C%80%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D) | #기능리스트 <br> #사용기술스택 <br> #기능구현일정
 21-12-06 | [1주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211206%5D01_%EC%A0%95%EA%B8%B0%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 
-21-12-07 | [1주차_팀회의(1)]() | #커밋템플릿 <br> #이슈템플릿
+21-12-07 | [1주차_팀회의(1)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211207%5D1%EC%A3%BC%EC%B0%A8_%ED%8C%80%ED%9A%8C%EC%9D%98(1)) | #커밋템플릿 <br> #이슈템플릿

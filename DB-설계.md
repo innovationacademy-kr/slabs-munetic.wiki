@@ -34,4 +34,4 @@
 - 운영(admin) 계정은 별개의 앱을 사용한다.
 
 ### ERD
-[https://www.erdcloud.com/d/MmPjBJnSdyzcTx7i5]
+[ERD cloud](https://www.erdcloud.com/d/MmPjBJnSdyzcTx7i5)

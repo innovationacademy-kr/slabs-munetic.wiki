@@ -14,3 +14,5 @@ date | content | keyword
 21-12-07 | [1주차_팀회의(1)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211207%5D01_%ED%8C%80%ED%9A%8C%EC%9D%98(1)_%ED%9A%8C%EC%9D%98%EB%A1%9D) | #커밋템플릿 <br> #이슈템플릿
 21-12-08 | [1주차_팀회의(2)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211208%5D01_%ED%8C%80%ED%9A%8C%EC%9D%98(2)-%ED%9A%8C%EC%9D%98%EB%A1%9D) | #기획수정요청사항 <br> #페이지 라우팅
 21-12-10 | [1주차_팀회의(3)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211210%5D01_%ED%8C%80%ED%9A%8C%EC%9D%98(3)_%ED%9A%8C%EC%9D%98%EB%A1%9D) | #컴포넌트
+21-12-10 | [1주차_팀회의(4)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211210%5D01_팀회의(4)_회의록) | #CI/CD
+21-12-13 | [2주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211213%5D02_정기회의_회의록) | 

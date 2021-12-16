@@ -17,3 +17,9 @@ date | content | keyword
 21-12-10 | [1주차_팀회의(4)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211210%5D01_팀회의(4)_회의록) | #CI/CD
 21-12-13 | [2주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211213%5D02_정기회의_회의록) | 
 21-12-15 | [2주차_팀회의(1)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B211215%5D02_팀회의_회의록(1)) | #CI/CD <br> #TDD
+
+## 프로젝트 관련 자료
+내용 |링크
+:-|:-
+Vite-react 세팅 | [노션]()
+vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.site/Vite-TDD-d9ba5de219b0489699a824e1709b62d7)

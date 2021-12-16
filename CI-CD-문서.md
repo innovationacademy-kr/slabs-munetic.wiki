@@ -28,10 +28,15 @@ $ docker pull [OPTIONS] NAME[:TAG|@DIGEST]
 ```
 이 명령어를 통해서 받아온 이미지의 목록을 볼 수 있습니다. 옵션을 통해 여러 방식으로 이미지를 표시할 수 있습니다.
 
+- ### 🗑 docker rmi
+- ### 🌆 docker image
+
 ### 🪣 컨테이너
+- ### 🛣 docker ps
+- ### 🏃 docker run
 
 ### 🚛 볼륨
-
+- 🧺 docker volume
 ### 🛰 네트워크
 
 ### 📄 Dockerfile
@@ -40,8 +45,8 @@ $ docker pull [OPTIONS] NAME[:TAG|@DIGEST]
 
 # ▶️ GitHub Actions
 
-## .github
+## ⚫️ .github
 
-## workflows
+## 🌪 workflows
 
 # 📙 EC2 서버 설정

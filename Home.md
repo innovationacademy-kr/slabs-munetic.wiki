@@ -21,5 +21,5 @@ date | content | keyword
 ## 프로젝트 관련 자료
 내용 |링크
 :-|:-
-Vite-react 세팅 | [노션]()
+vite-react 세팅 | [미작성]()
 vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.site/Vite-TDD-d9ba5de219b0489699a824e1709b62d7)

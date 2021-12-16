@@ -9,10 +9,12 @@
 컨테이너는 이미지를 기반으로 실행됩니다. 단일 이미지에는 보통 단일 서비스가 설치되어서 배포됩니다. 컨테이너는 메모리 상의 프로세스고 이미지는 디스크의 파일이므로 일반적인 프로세스와 실행파일의 관계와 비슷하다고 생각하면 되겠습니다. 이런 이미지에는 OS 가상화에 필요한 모든 정보와 그밖에 필요한 서비스의 정보와 설정들이 들어있습니다.
 이미지는 다양한 linux OS를 기반으로 만들어집니다. 아무것도 설치되지 않은 각 OS의 이미지를 베이스 이미지라고 합니다. 이러한 베이스 이미지를 통해 원하는 서비스가 설치된 새로운 이미지를 만들 수 있습니다. 가장 흔히 사용되는 방법은 Dockerfile을 통해 만드는 것으로 베이스 이미지에서 Dockerfile에 기술된 단계를 하나 하나 거쳐가면서 목표된 이미지까지 빌드를 하는 것입니다. 다른 방법은 docker commit 명령어를 사용하여 실행되어있는 컨테이너를 이미지화하는 것인데, 이 방법은 디버그 용도로 사용됩니다.
 
-## 🚦 커맨드
-도커 커맨드 중 자주 사용하는 커맨드와 알아야하는 커맨드에 한정해서 적어보겠습니다. 각 소제목은 [docker docs](https://docs.docker.com)로 링크되어있습니다.
-### 📥 [docker pull](https://docs.docker.com/engine/reference/commandline/pull/)
+## 🧩 도커의 구성 요소와 명령어
+각 명령어 소제목은 도커 문서로 연결되어있습니다.
+
+### 🎆 이미지
 Docker의 이미지 배포는 [도커 허브](https://hub.docker.com)를 이용해서 이루어집니다. github의 도커 버전이라고 생각하시면 됩니다. 도커 허브에서 필요한 이미지를 다운받기 위해서는 `docker pull` 명령어를 사용하여야 합니다.
+- ### 📥 [docker pull](https://docs.docker.com/engine/reference/commandline/pull/)
 ```shell
 $ docker pull [OPTIONS] NAME[:TAG|@DIGEST]
 ``` 
@@ -20,11 +22,26 @@ $ docker pull [OPTIONS] NAME[:TAG|@DIGEST]
 `[TAG|@DIGEST]`는 해당 이미지의 버전을 뜻합니다. 같은 OS나 서비스도 버전에 따라 이미지가 다를 수 있습니다. 명시되지 않은 경우 가장 최신의 안정화 버전을 뜻하는 태그인 `:latest`가 선택됩니다. `latest` 태그가 최신의 안정화 버전을 따라서 바뀌듯이 태그가 뜻하는 이미지는 바뀔 수 있습니다. 이미지는 생성될 때마다 정해지는 sha256 값을 통해서 변하지 않는 식별자가 만들어집니다. `[@DIGEST]`의 경우는 이 식별자를 사용하여 같은 이미지를 받아오는 것을 보장할 수 있습니다. 다만 대부분의 이미지는 `latest`, 혹은 `lts`가 붙지 않은 태그의 경우 거의 변경되지 않기 때문에 태그만 사용하는 경우가 많습니다.
 프로젝트에 `latest` 태그를 사용하는 것은 추천하지 않습니다. `latest` 이미지는 내용이 변경될 수 있기 때문에, 현재 `latest`에 해당하는 버전 이름의 태그를 사용하는 것이 좋습니다.
 `[OPTIONS]`에는 여러 가지가 있습니다. `--quite`, `-q` 옵션은 이미지를 받아올 때 나오는 메시지를 출력하지 않게 하는 옵션입니다. 기타 옵션에 대해서는 공식 문서를 참조해주세요.
-- 예제: `docker pull node:16`을 통해서 node v16을 받아봅시다. `latest` 태그는 `node:17`에 달려있지만 node는 짝수 버전이 안정 버전입니다.
-### 🗞 [docker images](https://docs.docker.com/engine/reference/commandline/images/)
+- ### 🗞 [docker images](https://docs.docker.com/engine/reference/commandline/images/)
 ```shell
  docker images [OPTIONS] [REPOSITORY[:TAG]]
 ```
 이 명령어를 통해서 받아온 이미지의 목록을 볼 수 있습니다. 옵션을 통해 여러 방식으로 이미지를 표시할 수 있습니다.
-- 예제: `docker images`를 사용해 받아온 이미지의 목록을 출력해봅시다.
-###
+
+### 🪣 컨테이너
+
+### 🚛 볼륨
+
+### 🛰 네트워크
+
+### 📄 Dockerfile
+
+## 🐙 docker-compose
+
+# ▶️ GitHub Actions
+
+## .github
+
+## workflows
+
+# 📙 EC2 서버 설정

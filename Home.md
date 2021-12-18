@@ -23,4 +23,4 @@ date | content | keyword
 :-|:-|:-
 FE | vite-react 세팅 | [미작성]()
 FE | vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.site/Vite-TDD-d9ba5de219b0489699a824e1709b62d7)
-BE | Swagger로 api 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
+BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)

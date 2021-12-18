@@ -128,7 +128,7 @@ export const options = {
     host: 'munetic.42cadet.kr',
     basePath: '/api',
   },
-  apis: ['./src/swagger.yml'],
+  apis: ['./src/swagger.yml'], //swaggerJsdoc을 이용해 읽을 yaml/yml, json, js, ts파일들을 배열 요소로 지정합니다.
 };
 ```
 - app.ts swagger 연동 코드를 추가합니다.

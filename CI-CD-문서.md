@@ -67,22 +67,22 @@ $ docker ps [OPTIONS]
 ```
 $ docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
 ```
-`docker run` 명령어는 이미지에서 컨테이너를 생성하는 도커의 핵심적인 명령어입니다. 다른 명령어와 커맨드에 비해 굉장히 많은 옵션이 있습니다. 자주 쓰는 옵션만 나열해보겠습니다.
+`docker run` 명령어는 이미지에서 컨테이너를 생성하는 도커의 핵심적인 명령어입니다. 다른 명령어와 커맨드에 비해 굉장히 많은 옵션이 있습니다. 자주 쓰는 옵션만 나열해보겠습니다.  
 `--attach ARG`, `-a`: `-d` 옵션과 같이 사용할 수 없습니다. 명령어를 실행한 터미널을 컨테이너의 표준입력이나 표준출력, 표준오류에 연결시킵니다. `[arg]`로 stdin, stdout, stderr를 가질 수 있습니다. 사용하지 않을 경우 기본적으로 표준 출력과 표준 에러가 터미널로 전달됩니다.  
-`--detach`, `-d`: `-a` 옵션과 같이 사용할 수 없습니다. 컨테이너를 백그라운드에서 실행시킵니다. 컨테이너의 표준출력이나 표준오류는 대시보드나 `docker logs` 명령어를 통해 확인할 수 있습니다.
-`--entrypoint ARG`: 이미지의 entrypoint를 덮어씌웁니다. entrypoint는 이미지가 컨테이너로 실행될 때 실행되는 명령어를 말합니다. `[COMMAND]`는 entrypoint의 인자로 전달됩니다.
-`--env KEY=VALUE`, `-e`: 컨테이너의 환경변수를 설정합니다.
-`--env-file`: 환경변수 목록이 들어있는 env-file을 설정합니다. 일반적으로 `.env`입니다.
-`--expose HOST_PORT:CONTAINER_PORT`, `-p`: 컨테이너의 포트를 노출시킵니다. `-p host-port-number:container-port-number`과 같은 형태로 사용합니다.
-`--interactive`, `-i`: 컨테이너의 stdin을 열어놓습니다. `-d` 명령어와 같이 사용할 수도 있으나 거의 사용되지 않습니다. 보통 `-t`옵션과 같이 사용합니다.
-`--name NAME`: 컨테이너의 이름을 지정합니다. 지정하지 않는 경우 임의의 단어 조합으로 만들어집니다.
-`--network NETWORK`: 선언된 도커 네트워크에 연결합니다.
-`--restart POLICY`: 도커가 종료되었을 때 재시작 여부를 결정합니다. `on-failure[:max-retries]`, `unless-stopped`, `always`, `no`의 POLICY가 있고, 기본값은 no입니다.
-`--rm`: 컨테이너가 종료될 경우 컨테이너를 삭제합니다.
-`--tty`, `-t`: pseudo-tty를 할당합니다. 컨테이너의 stdin이 열려있다면 터미널을 통해 컨테이너에 명령어를 써넣을 수 있습니다. 주로 `-i` 옵션과 함께 사용됩니다.
-`--volume VOLUME_DECLARE...`, `-v`: 컨테이너의 볼륨을 설정합니다. docker volume 파트에서 자세히 다루겠습니다.
-`--volumes-from CONTAINER`: 다른 컨테이너가 사용 중인 볼륨을 현재 컨테이너에 마운트합니다.
-`--workdir DIR`, `-w`: 컨테이너 내부에서 entrypoint나 cmd가 실행될 디렉토리를 지정해줍니다.
+`--detach`, `-d`: `-a` 옵션과 같이 사용할 수 없습니다. 컨테이너를 백그라운드에서 실행시킵니다. 컨테이너의 표준출력이나 표준오류는 대시보드나 `docker logs` 명령어를 통해 확인할 수 있습니다.  
+`--entrypoint ARG`: 이미지의 entrypoint를 덮어씌웁니다. entrypoint는 이미지가 컨테이너로 실행될 때 실행되는 명령어를 말합니다. `[COMMAND]`는 entrypoint의 인자로 전달됩니다.  
+`--env KEY=VALUE`, `-e`: 컨테이너의 환경변수를 설정합니다.  
+`--env-file`: 환경변수 목록이 들어있는 env-file을 설정합니다. 일반적으로 `.env`입니다.  
+`--expose HOST_PORT:CONTAINER_PORT`, `-p`: 컨테이너의 포트를 노출시킵니다. `-p host-port-number:container-port-number`과 같은 형태로 사용합니다.  
+`--interactive`, `-i`: 컨테이너의 stdin을 열어놓습니다. `-d` 명령어와 같이 사용할 수도 있으나 거의 사용되지 않습니다. 보통 `-t`옵션과 같이 사용합니다.  
+`--name NAME`: 컨테이너의 이름을 지정합니다. 지정하지 않는 경우 임의의 단어 조합으로 만들어집니다.  
+`--network NETWORK`: 선언된 도커 네트워크에 연결합니다.  
+`--restart POLICY`: 도커가 종료되었을 때 재시작 여부를 결정합니다. `on-failure[:max-retries]`, `unless-stopped`, `always`, `no`의 POLICY가 있고, 기본값은 no입니다.  
+`--rm`: 컨테이너가 종료될 경우 컨테이너를 삭제합니다.  
+`--tty`, `-t`: pseudo-tty를 할당합니다. 컨테이너의 stdin이 열려있다면 터미널을 통해 컨테이너에 명령어를 써넣을 수 있습니다. 주로 `-i` 옵션과 함께 사용됩니다.  
+`--volume VOLUME_DECLARE...`, `-v`: 컨테이너의 볼륨을 설정합니다. docker volume 파트에서 자세히 다루겠습니다.  
+`--volumes-from CONTAINER`: 다른 컨테이너가 사용 중인 볼륨을 현재 컨테이너에 마운트합니다.  
+`--workdir DIR`, `-w`: 컨테이너 내부에서 entrypoint나 cmd가 실행될 디렉토리를 지정해줍니다.  
 
 - ### 🧑‍🔧 docker build
 

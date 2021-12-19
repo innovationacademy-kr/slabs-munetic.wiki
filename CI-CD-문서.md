@@ -85,11 +85,15 @@ $ docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
  - `--workdir DIR`, `-w`: 컨테이너 내부에서 entrypoint나 cmd가 실행될 디렉토리를 지정해줍니다.  
 
 - ### 🧑‍🔧 docker build
+- ### 🤖 docker exec
+- ### ⚖️ docker container cp
+- ### 📝 docker logs
+- ### 🕳 docker rm
 
 ### 🚛 볼륨
 - ### 🧺 docker volume
 ### 🛰 네트워크
-
+- ### 🪐 docker network
 ### 📄 Dockerfile
 
 ## 🐙 docker-compose

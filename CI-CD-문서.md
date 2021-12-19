@@ -84,9 +84,19 @@ $ docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
  - `--volumes-from CONTAINER`: 다른 컨테이너가 사용 중인 볼륨을 현재 컨테이너에 마운트합니다.  
  - `--workdir DIR`, `-w`: 컨테이너 내부에서 entrypoint나 cmd가 실행될 디렉토리를 지정해줍니다.  
 
-- ### 🧑‍🔧 docker build
-- ### 🤖 docker exec
-- ### ⚖️ docker container cp
+- ### 🧑‍🔧 [docker build](https://docs.docker.com/engine/reference/commandline/build/)
+```
+$ docker build [OPTIONS] PATH | URL | -
+```
+도커파일과 컨텍스트를 통해 이미지를 빌드하는 명령어입니다. Dockerfile 항목에서 자세히 알아보겠습니다.
+- ### 🤖 [docker exec](https://docs.docker.com/engine/reference/commandline/exec/)
+작동중인 컨테이너 내부에서 명령어를 실행시키는 명렁어입니다.
+```
+$ docker exec [OPTIONS] CONTAINER COMMAND [ARG...]
+```
+옵션은 여러 가지가 있는데, 모두 docker run에 있는 옵션들입니다. `--detach`, `-d` 옵션, `--env`, `-e` 옵션, `--env-file` 옵션, `--interactive`, `-i` 옵션, `--tty`, `-t` 옵션, `--workdir`, `-w` 옵션 등이 있습니다. 자세한 설명은 `docker run` 항목이나 공식 문서를 봐주세요.
+
+- ### ⚖️ [docker container cp]
 - ### 📝 docker logs
 - ### 🕳 docker rm
 

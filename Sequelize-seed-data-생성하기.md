@@ -1,0 +1,1 @@
+[노션 정리](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)

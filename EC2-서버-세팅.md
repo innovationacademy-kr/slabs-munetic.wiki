@@ -2,14 +2,14 @@
 nvm 설치하여 node 16버전 설치
 
 ## SSL 인증
+https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker  
+```shell
+sudo docker run -it --rm --name certbot \
+            -v "/etc/letsencrypt:/etc/letsencrypt" \
+            -v "/var/lib/letsencrypt:/var/lib/letsencrypt" \
+            certbot/certbot certonly
 ```
-docker run -it --rm --name certbot \
--v '/etc/letsencrypt:/etc/letsencrypt' \
--v '/var/lib/letsencrypt:/var/lib/letsencrypt'\
- -p '80:80' -p '443:443' \
-certbot/certbot:v1.21.0 certonly --stand-alone -d 'munetic.dev.42cadet.kr'
-```
-해당 명령어를 통해 인증서 발급 성공  
+Running with Docker 탭에 나와있는 해당 명령어를 통해 인증서 발급 성공  
 https://hoing.io/archives/4491  
 해당 사이트를 통해 nginx 설정함.
 ```

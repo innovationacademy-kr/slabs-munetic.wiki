@@ -34,4 +34,5 @@ cd ~/develop/munetic_express
 cd ..
 sudo /usr/local/bin/docker-compose up -d --build
 ```
+dev는 루트에 dev.env를 두고 .env로 복사하여 돌립니다.
 package-lock.json파일이 없으면 에러가 나기 때문에 npm을 한 번 해주고 돌립니다.

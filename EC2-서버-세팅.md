@@ -9,7 +9,7 @@ sudo docker run -it --rm --name certbot \
             -v "/var/lib/letsencrypt:/var/lib/letsencrypt" \
             certbot/certbot certonly
 ```
-Running with Docker 탭에 나와있는 해당 명령어를 통해 인증서 발급 성공  
+해당 명령어를 통해 인증서 발급 성공  
 https://hoing.io/archives/4491  
 해당 사이트를 통해 nginx 설정함.
 ```

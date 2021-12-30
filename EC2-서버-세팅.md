@@ -16,3 +16,22 @@ https://hoing.io/archives/4491
 0 0 * * * docker run --rm -it --name certbot -v "/etc/letsencrypt:/etc/letsencrypt" -v "/var/lib/letsencrypt:/var/lib/letsencrypt" certbot/dns-route53 renew --dns-route53 --agree-tos
 ```
 해당 명령어를 crontab에 등록하여 자동화 시도
+
+## build.sh... 파일들
+
+```shell
+#!/bin/bash
+cd develop
+sudo /usr/local/bin/docker-compose down
+git pull origin develop
+cp ../dev.env .env
+cd ~/develop/munetic_admin
+~/.nvm/versions/node/v17.2.0/bin/npm i
+cd ~/develop/munetic_app
+~/.nvm/versions/node/v17.2.0/bin/npm i
+cd ~/develop/munetic_express
+~/.nvm/versions/node/v17.2.0/bin/npm i
+cd ..
+sudo /usr/local/bin/docker-compose up -d --build
+```
+package-lock.json파일이 없으면 에러가 나기 때문에 npm을 한 번 해주고 돌립니다.

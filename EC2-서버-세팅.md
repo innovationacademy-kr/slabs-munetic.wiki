@@ -1,5 +1,5 @@
 ## 설치 프로그램
-nvm 설치하여 node 16버전 설치
+nvm 설치하여 node 16.13.1버전 설치
 
 ## SSL 인증
 https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker  

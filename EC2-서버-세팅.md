@@ -27,7 +27,7 @@ https://hoing.io/archives/4491
 해당 사이트를 통해 nginx 설정했습니다.
 
 ```
-0 0 * * * docker run --rm -it --name certbot -v "/etc/letsencrypt:/etc/letsencrypt" -v "/var/lib/letsencrypt:/var/lib/letsencrypt" certbot/dns-route53 renew --dns-route53 --agree-tos
+0 0 * * * docker run --rm -it --name certbot -v "/etc/letsencrypt:/etc/letsencrypt" -v "/var/lib/letsencrypt:/var/lib/letsencrypt" certbot/nginx renew --nginx --agree-tos
 ```
 해당 명령어를 crontab에 등록하여 자동화 시도
 

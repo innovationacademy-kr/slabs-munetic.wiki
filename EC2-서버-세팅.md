@@ -3,7 +3,7 @@ nvm 설치하여 node 16.13.1버전 설치 (npm 8.1.2)
 
 ## SSL 인증
 https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker
-위의 항목 참고하여 docker의 certbot/certbot 이미지로 인증을 받으려했으나 nginx를 위한 설정은 되어 있지 않아 nginx 플러그인을 사용하였습니다. 이를 위하여 아래의 Dockerfile과 명령어를 사용하였습니다.
+위의 항목 참고하여 아래의 Dockerfile과 명령어를 사용하였습니다.
 ```Dockerfile
 FROM debian:bullseye-slim
 RUN apt update
@@ -18,6 +18,10 @@ docker run -it --rm --name certbot \
             -p 80:80 -p 443:443 \
             certbot/nginx certonly --nginx
 ```
+- 공식 certbot/certbot 이미지를 사용하지 않은 이유
+  - nginx를 위한 설정이 되어있지 않아 nginx 플러그인을 사용해야 했습니다.
+  - nginx 플러그인을 사용하기 위해서는 python3-certbot-nginx 또는 certbot-nginx가 설치되어있어야하는데, 전자는 alpine 패키지가 없고 후자는 설치해도 인식하지 못합니다.
+  - 따라서 debian 이미지를 제작하여 사용하였습니다.
 
 https://hoing.io/archives/4491  
 해당 사이트를 통해 nginx 설정했습니다.

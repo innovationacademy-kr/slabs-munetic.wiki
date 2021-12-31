@@ -2,16 +2,26 @@
 nvm 설치하여 node 16.13.1버전 설치 (npm 8.1.2)
 
 ## SSL 인증
-https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker  
+https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker
+위의 항목 참고하여 docker의 certbot/certbot 이미지로 인증을 받으려했으나 nginx를 위한 설정은 되어 있지 않아 nginx 플러그인을 사용하였습니다. 이를 위하여 아래의 Dockerfile과 명령어를 사용하였습니다.
+```Dockerfile
+FROM debian:bullseye-slim
+RUN apt update
+RUN apt install -y certbot python3-certbot-nginx
+ENTRYPOINT [ "certbot" ]
+```
 ```shell
-sudo docker run -it --rm --name certbot \
+docker build -t certbot/nginx ~/certbot
+docker run -it --rm --name certbot \
             -v "/etc/letsencrypt:/etc/letsencrypt" \
             -v "/var/lib/letsencrypt:/var/lib/letsencrypt" \
-            certbot/certbot certonly
+            -p 80:80 -p 443:443 \
+            certbot/nginx certonly --nginx
 ```
-해당 명령어를 통해 인증서 발급 성공  
+
 https://hoing.io/archives/4491  
-해당 사이트를 통해 nginx 설정함.
+해당 사이트를 통해 nginx 설정했습니다.
+
 ```
 0 0 * * * docker run --rm -it --name certbot -v "/etc/letsencrypt:/etc/letsencrypt" -v "/var/lib/letsencrypt:/var/lib/letsencrypt" certbot/dns-route53 renew --dns-route53 --agree-tos
 ```

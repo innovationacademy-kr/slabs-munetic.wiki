@@ -163,8 +163,10 @@ docker network 하위 명령어의 간략한 설명입니다.
   - `-f` 옵션이 없습니다.
 
 # 📄 Dockerfile
+도커를 통해서 서비스를 띄우기 위해서는 이미지가 필요합니다. [도커 허브](https://hub.docker.com/)에 올라와 있는 이미지로 충분한 경우도 대부분이지만 직접 이미지를 제작해 사용하는 것이 더 편한 경우도 있습니다.
 
-## 🐙 docker-compose
+
+# 🐙 docker-compose
 
 # ▶️ GitHub Actions
 

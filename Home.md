@@ -35,6 +35,7 @@ FE (admin) | 재사용 되는 컴포넌트 사용법 |
 FE (admin) | Context Api를 이용한 전역 상태 관리 |
 BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
 BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)
+BE | 미들웨어를 사용한 Error Handling |
 BE | Express/TS/Sequelize 환경에서의 TDD | [jest](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Express---TS---Sequelize-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98-TDD)
 BE | jwt 토큰을 이용한 로그인 구현 로직 | 
 BE | passport.js로 local 로그인, jwt 미들웨어 만들기 |

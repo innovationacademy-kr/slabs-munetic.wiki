@@ -30,6 +30,7 @@ FE | vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.sit
 FE | 앱 상단 바 버튼 이벤트 구현 | [노션](https://kunlees.notion.site/a925f844eafc445cb5491aee14645408)
 FE | 앱 하단 바 메뉴 설정 | [노션](https://kunlees.notion.site/Material-UI-a4ecda3388234e70ae5c8f4b6b5064cf)
 FE | 페이지네이션 | [노션](https://kunlees.notion.site/bd6eb35928584d1eb5c11f05299f749b)
+FE (admin) | 폴더 및 컴포넌트 설명 |
 FE (admin) | 재사용 되는 컴포넌트들 |
 BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
 BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)

@@ -125,10 +125,25 @@ $ docker rm [OPTIONS] CONTAINER [CONTAINER...]
 바인드 마운트는 호스트의 경로와 도커 내부의 파일을 선언해야합니다. 둘 중 하나가 파일이고 다른 하나가 디렉토리면 둘 중 하나의 디렉토리 안에 파일이 생성되어 마운트됩니다. `-v HOST_PATH:CONTAINER_PATH`의 형태로 생성할 수 있고, `HOST_PATH`는 상대 경로와 절대 경로 둘 다 가능합니다. 호스트 디렉토리가 시스템 디렉토리일 경우나, 기타 이유로 컨테이너가 수정하길 원하지 않는다면 읽기전용 옵션을 붙일 수도 있습니다. `-v /etc/localtime:/etc/localtime:ro`와 같이 마지막에 `:ro`를 붙이는 것으로 가능합니다.  
 볼륨 컨테이너는 다른 컨테이너에 마운트 되어있는 볼륨을 공유하여 사용하는 것입니다. `--volumes-from CONTAINER_NAME`과 같은 형태로 사용하며, 마운트 디렉토리는 동일하게 설정됩니다. 이를 통해 하나의 볼륨을 여러 개의 컨테이너가 공유하는 것이 가능합니다.  
 
-- ### 🧺 [docker volume](https://docs.docker.com/storage/volumes/)
-
+- ### 🧺 [docker volume](https://docs.docker.com/engine/reference/commandline/volume/)
+docker volume 하위 명령어의 간략한 설명입니다.
+- `docker volume create VOLUME` 
+  - 해당 명령어를 통해 도커를 생성하지 않고도 볼륨을 생성할 수 있습니다.
+- `docker volume ls [OPTIONS]` 
+  - 해당 명령어를 통해 현재 존재하는 볼륨의 리스트를 볼 수 있습니다.
+  - `--quiet`, `-q` 옵션을 통해 볼륨 이름만을 출력하게 할 수 있습니다.
+- `docker volume prune [OPTIONS]`
+  - 어떠한 컨테이너에게도 사용되고있지 않은 모든 볼륨을 제거합니다.
+  - `-f` 옵션으로 확인 메시지를 띄우지 않게 할 수 있습니다.
+- `docker volume rm [OPTIONS] VOLUME [VOLUME...]`
+  - 사용 중이지 않은 볼륨을 제거합니다.
+  - `--force`, `-f` 명령어로 사용 중인 볼륨도 강제로 제거할 수 있습니다.
 
 ### 🛰 네트워크
+도커의 컨테이너들은 가상화된 OS를 가지고 있으므로 포트와 DNS 등이 호스트와는 별개로 설정되어있습니다. 이들을 한데 묶어서 관리할 수 있는 기능이 도커 네트워크입니다. 도커 네트워크는 드라이브에 따라 여러 종류의 객체로 나뉩니다. 드라이버는 bridge, host, ipvlan 등이 있습니다.  
+bridge 드라이버는 기본 드라이버로, 아무 드라이버도 설정하지 않으면 bridge 드라이버로 설정이 됩니다. 하나의 bridge 네트워크에 포함된 컨테이너들은 서로간에 직접적인 통신이 가능하지만 서로 다른 bridge 네트워크에 있는 컨테이너들은 그렇지 않습니다. host 드라이버는 호스트와의 네트워크 분리를 유지하지 않고, 컨테이너가 즉각적으로 호스트의 네트워크를 이용할 수 있게 합니다. ipvlan 드라이버는 유저가 IPv4와 IPv6의 주소 관리를 직접적으로 할 수 있게 해주는 드라이버입니다. 그밖에 macvlan, overlay 등의 드라이버가 있고, 서드파티의 플러그인을 드라이버로 사용할 수도 있습니다. none으로 설정하여, 드라이버를 사용하지 않고 외부와 네트워크하지 않게 컨테이너를 분리시켜둘 수도 있습니다.
+
+
 - ### 🪐 docker network
 ### 📄 Dockerfile
 

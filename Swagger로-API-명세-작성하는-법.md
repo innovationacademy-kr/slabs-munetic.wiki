@@ -25,7 +25,7 @@ Swagger는 다음과 같은 경우에 유용하게 사용된다.
 api 명세를 yaml/yml 파일이나 json 파일로 작성하면 Swagger가 이를 웹문서 형식으로 보여준다.
 이 프로젝트에서는 yml 파일 형식으로 작성되었다.
 
-### 0. Swagger/Openapi vscode extension 설치
+### 0. VScode extension 설치
 - `OpenAPI(Swagger)` : OpenApi 작성에 필요한 IntelliSense, linting, schema enforcement, code navigation, definition links, snippets 등 다양한 기능을 지원합니다.
 - `Swagger Viewer` : 작성중인 OpenApi를 Preview 할 수 있는 기능을 지원합니다.
 

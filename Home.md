@@ -25,7 +25,7 @@ date | content | keyword
 ## 프로젝트 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-
-FE | vite-react 세팅 | [미작성]()
+FE | vite-react 세팅 | [노션](https://kunlees.notion.site/vite-react-87c9f96587bd4551bc60b765b410ed4b)
 FE | vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.site/Vite-TDD-d9ba5de219b0489699a824e1709b62d7)
 BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
 BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)

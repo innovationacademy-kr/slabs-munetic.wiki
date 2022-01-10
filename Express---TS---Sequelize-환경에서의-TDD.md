@@ -1,20 +1,143 @@
-## TDD란
+> 작성일/작성자 : 2022-01-10 / chaepark <br>
+다음의 글에 오류나 잘못된 정보가 있다면 알려주시고 정정 부탁드립니다.
+
+## 💡 TDD란
 
 Test-Driven 개발 방식으로 코드를 작성하기 전 테스트 설계부터 진행하는 개발 방식입니다. 테스트 작성이라 함은 선 코드 작성 후 테스트 작성 순서를 떠올리기 쉽지만 TDD는 정확히 그 반대의 순서로 진행됩니다. TDD 방법론을 주장한 켄트백은 TDD가 결정과 피드백 사이의 갭을 줄여준다고 말합니다. 여기서 결정이란 개발자가 어떠한 기능을 이런 이런 방식으로 작성해야지 결정하는 것을 의미하고 피드백은 그 코드를 작성했을 때 프로그램이 제대로 작동하는지(success) 아니면 에러를 뱉어내는지를 의미합니다.`일단 떠오르는 대로 작성하고 에러는 나중에 처리하자!` 보다 시작부터 발생할 수 있는 에러와 예외, 코드 간의 유기적 관계들을 미리 고려하면서 에러 발생율이 낮은 코드를 작성하고 디버깅 시간을 줄여 결과적으로 애자일한 개발을 가능하게 하는 것이 TDD의 목적인 것 같습니다.
 
-## Unit test와 Integration test
+## 💡 Unit test와 Integration test
 
-테스트의 종류도 그 목적에 따라 다양합니다. 이 프로젝트에서는 Unit Test, Integration Test를 진행하였습니다.
+테스트의 종류도 그 목적에 따라 다양합니다. 이 프로젝트에서는 Unit Test, Integration Test를 (아주 일부) 진행하였습니다.
 
-Unit test는 각 함수들이 독립적으로 제기능을 수행하는지 확인합니다. 외부 다른 함수들과 상호작용하지 않는 상태로 테스트를 진행합니다. 따라서 들어가는 파라미터나 리턴값을 직접 지정해주어야합니다. 
+Unit test는 각 함수들이 독립적인 환경에서 제 기능을 수행하는지 확인합니다. 따라서 외부 다른 함수들과 상호작용하지 않는 상태로 테스트를 진행합니다. 이를 위해 필요한 파라미터 값이나 리턴값을 직접 지정해주어야합니다.
 
-## TDD 실습 - signup API 구현
+Integration test는 내부 서버를 구동해 실제로 DB와 연결하고 주어진 요청에 대해 기대한 응답이 제대로 출력되는지를 확인하는 테스트입니다. Unit test는 각 함수의 기능을 독립적으로 테스트했다면 Integration test는 함수들 간의 상호작용을 통해 발생하는 결과까지 테스트 해볼 수 있습니다. 
 
-### 설치 및 세팅
+## 💡 TDD 실습
 
-### Unit test 설계
+### 0️⃣ 설치 및 세팅
+이 프로젝트에서 사용한 테스트 모듈은 다음과 같습니다.
+- jest
+- supertest
+- node-mocks-http
 
-### Integration test 설계
+위 모듈을 아래의 명령어로 설치합니다.
+```
+npm i -D jest supertest @types/jest @types/supertest node-mocks-http
+```
+설치가 완료되면 jest.config.ts 파일을 생성해 다음과 같이 작성합니다.
+```ts
+import type { Config } from '@jest/types';
+
+const config: Config.InitialOptions = {
+  verbose: true, // 테스트 실행시 더 구체적인 정보를 얻을 수 있는 옵션
+  testEnvironment: 'node', // 테스트 환경
+  transform: {
+    '^.+\\.ts?$': 'ts-jest', // ts 파일을 필터링해 ts-jest를 적용하는 옵션
+  },
+};
+export default config;
+```
+tsconfig.json에 test 관련 폴더와 파일은 exclude로 지정해 컴파일에서 제외합니다.
+```
+"exclude": ["node_modules", "jest.config.ts", "./src/tests"]
+```
+이제 package.json에 script 명령어를 입력합니다.
+```ts
+ "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watchAll ",
+  }
+```
+### 1️⃣ test 모듈 기본 문법
+- 테스트 파일은 `*.test.ts` 로 작성합니다.
+```ts
+// 기본 틀
+describe('Utils test', () => {
+  test('first test', () => {
+    console.log('tests work')
+  })
+})
+```
+- describe() : 실행할 테스트를 종류별로 구획화 하는 기능을 합니다. 첫번째 인자로 테스트를 설명하는 디스크립션을 문자열로 넣고, 두번째 인자로 실행할 테스트들을 담고있는 콜백 함수를 넣습니다.
+- it(), test() : it과 test는 동일하게 동작합니다. 무엇을 사용해도 무방합니다. describe처럼 첫번째 인자로 test에 대한 description을 두번째 인자로 콜백함수를 받습니다.
+```ts
+//src/app/Utils.ts
+export class Utils {
+  public static toUpperCase(arg: str) {
+    return arg.toUpperCase()
+  }
+}
+
+//src/test/Utils.test.ts
+import { Utils } from '../app/Utils'
+
+describe('Utils test', () => {
+  test('first test', () => {
+    const result = Utils.toUpperCase('abc')
+    expect(result) toBe('ABC')
+  })
+})
+```
+- expect() : 테스트할 변수를 인자로 받습니다.
+- toBe() : 테스트로 나와야할 결과값을 인자로 받습니다.
+`expect(result) toBe('ABC')`를 우리 말로 해석해보면 result의 값이 'ABC'이기를 기대한다 라는 뜻이 됩니다. result가 기대한대로 'ABC'값이 나오면 test는 통과할 것이고 그렇지 않으면 test는 실패합니다.
+- toEqual() :  toBe()는 비교하는 두 값의 주소가 완전히 일치하는지를 봅니다. toEqual은 두 값의 주소가 다르더라도 내부 값이 같은지를 비교합니다. 아래의 예처럼 객체와 같이 주소가 다르지만 내부 값을 비교해야할 때는 toEqual을 사용합니다.
+```ts
+test('객체의 내용이 같은지를 확인하려면 toEqual을 써야 한다', () => {
+  const obj = { name: 'John' }
+  expect(obj).toEqual({ name: 'John' }) // true
+})
+```
+- jest hooks(beforeAll, beforeEach, afterAll, afterEach)
+```ts
+import { Utils } from '../app/Utils'
+
+describe('Utils test', () => {
+  beforeAll(()=>{
+    console.log('beforeAll') // 테스트 시작전 한번 실행된다.
+  })
+
+  beforEach(()=>{
+    console.log('beforeEach') // 매 테스트 시작전마다 계속 실행된다.
+  })
+
+  test('first test', () => {
+    const result = Utils.toUpperCase('abc')
+    expect(result) toBe('ABC')
+  })
+})
+// afterAll과 afterEach 또한 테스트가 실행된 후 실행된다는 점만 제외하고 beforeAll과 beforeEach 동작방식과 동일합니다.
+```
+
+### 2️⃣ Unit test 작성
+- 함수 기능 정의
+login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를 판별하는 함수를 만들기로 합니다. 이 함수가 수행해야할 기능을 간단하게 정의합니다.
+```
+- 이 함수의 이름은 loginSearch이다.
+- 이 함수는 인자로 login_id 키값을 가진 객체를 받는다.
+- User.findAll 함수를 이용해 인자를 조건으로 걸어 유저가 있는지 조회한다.
+- 조회된 리스트를 리턴한다.
+```
+
+- 정의된 기능을 바탕으로 테스트 작성
+
+> 이 함수의 이름은 loginSearch이다.
+```ts
+//tests/unit/user.service.test.ts
+
+import { loginSearch } from '../../user.service.ts'
+
+describe('로그인: loginSearch unit test', () => {
+
+)
+```
+
+
+
+
+
+### 2️⃣ Integration test 작성
 
  참고 자료
  - [TypeScript Express에서 세팅하는 JEST](https://velog.io/@cloudjun/Node-TypeScript-Express%EC%97%90%EC%84%9C-%EC%84%B8%ED%8C%85%ED%95%98%EB%8A%94-JEST)

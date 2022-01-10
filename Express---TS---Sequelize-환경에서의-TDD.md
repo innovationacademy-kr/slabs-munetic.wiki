@@ -49,6 +49,9 @@ tsconfig.json에 test 관련 폴더와 파일은 exclude로 지정해 컴파일�
     "test:watch": "jest --watchAll ",
   }
 ```
+
+***
+
 ### 1️⃣ test 모듈 기본 문법
 - 테스트 파일은 `*.test.ts` 로 작성합니다.
 ```ts
@@ -110,6 +113,8 @@ describe('Utils test', () => {
 // afterAll과 afterEach 또한 테스트가 실행된 후 실행된다는 점만 제외하고 beforeAll과 beforeEach 동작방식과 동일합니다.
 ```
 
+***
+
 ### 2️⃣ Unit test 작성
 - 함수 기능 정의
 login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를 판별하는 함수를 만들기로 합니다. 이 함수가 수행해야할 기능을 간단하게 정의합니다.
@@ -137,7 +142,9 @@ describe('로그인: loginSearch unit test', () => {
 
 
 
-### 2️⃣ Integration test 작성
+***
+
+### 3️⃣ Integration test 작성
 
  참고 자료
  - [TypeScript Express에서 세팅하는 JEST](https://velog.io/@cloudjun/Node-TypeScript-Express%EC%97%90%EC%84%9C-%EC%84%B8%ED%8C%85%ED%95%98%EB%8A%94-JEST)

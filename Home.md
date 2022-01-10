@@ -35,7 +35,7 @@ FE (admin) | 폴더 및 컴포넌트 설명 |
 FE (admin) | 재사용 되는 컴포넌트 사용법 |
 FE (admin) | Context Api를 이용한 전역 상태 관리 |
 BE | DB 설계 (SCHEMA) | [DB 설계](https://github.com/innovationacademy-kr/slabs-munetic/wiki/DB-%EC%84%A4%EA%B3%84)
-BE | Sequelize 세팅 방법 |
+BE | Sequelize 세팅 방법 | [Sequelize 세팅 방법](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Sequelize-%EC%84%B8%ED%8C%85-%EB%B0%A9%EB%B2%95)
 BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
 BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)
 BE | 미들웨어를 사용한 Error Handling |

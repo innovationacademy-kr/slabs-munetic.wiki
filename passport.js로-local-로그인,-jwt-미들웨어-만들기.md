@@ -180,7 +180,7 @@ passport.use('jwt', JwtAccessStrategy());
 ```
 
 ### 3️⃣ 컨트롤러 생성
-jwt Strategy는 인가가 필요한 모든 컨트롤러에 미들웨어로 사용할 수 있다. 만약 요청을 보낸 유저의 정보가 필요하다면 req.user 정보를 활용할 수 있다. 다음은 예시이다.
+jwt Strategy는 인가가 필요한 모든 컨트롤러에 미들웨어로 사용할 수 있습니다다. 만약 요청을 보낸 유저의 정보가 필요하다면 req.user 정보를 활용할 수 있습니다. 다음은 예시입니다.
 ```ts
 export const editUserProfile: RequestHandler = async (req, res, next) => {
   try {
@@ -197,9 +197,10 @@ export const editUserProfile: RequestHandler = async (req, res, next) => {
 }
 
 ### 4️⃣ 라우터 연결
-아래와 같이 라우터를 생성하면 해당 경로로 들어오는 모든 요청은 jwt Strategy와 콜백 함수를 통해 인가 과정을 거친다. jwt passport는 기본적으로 session 사용을 디폴트로 하고 있기 때문에 session을 사용하지 않은 상태에서 session:false설정을 해주지 않으면 에러를 발생시킨다. 필자는 매 요청마다 `passport.authenticate('jwt', {session:false})` 이렇게 적기 번거로워 이름이 짧은 함수로 한번 더 감싸 사용했다. 
+아래와 같이 라우터를 생성하면 해당 경로로 들어오는 모든 요청은 jwt Strategy와 콜백 함수를 통해 인가 과정을 거치게 됩니다. jwt passport는 기본적으로 session 사용을 디폴트로 하고 있기 때문에 session:false 설정을 추가로 해주었습니다. 저는 매 요청마다 `passport.authenticate('jwt', {session:false})` 이렇게 적기 번거로워 이름이 짧은 함수로 한번 더 감싸 사용했습니다.
 ```ts
 router.get('/', passport.authenticate('jwt', {session:false}), 컨트롤러 함수); 
 ```
 
-끗!
+이상
+끝!

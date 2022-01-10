@@ -41,6 +41,6 @@ BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Seq
 BE | 미들웨어를 사용한 Error Handling |
 BE | Express/TS/Sequelize 환경에서의 TDD | [jest](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Express---TS---Sequelize-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98-TDD)
 BE | jwt 토큰을 이용한 로그인 구현 로직 | 
-BE | passport.js로 local 로그인, jwt 미들웨어 만들기 |
+BE | passport.js로 local 로그인, jwt 인가 미들웨어 만들기 |
 배포 | Docker | [도커](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Docker)
 배포 | EC2 서버 세팅 | [EC2 서버 세팅](https://github.com/innovationacademy-kr/slabs-munetic/wiki/EC2-%EC%84%9C%EB%B2%84-%EC%84%B8%ED%8C%85)

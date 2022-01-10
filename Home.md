@@ -31,6 +31,7 @@ FE | vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.sit
 FE | 앱 상단 바 버튼 이벤트 구현 | [노션](https://kunlees.notion.site/a925f844eafc445cb5491aee14645408)
 FE | 앱 하단 바 메뉴 설정 | [노션](https://kunlees.notion.site/Material-UI-a4ecda3388234e70ae5c8f4b6b5064cf)
 FE | 페이지네이션 | [노션](https://kunlees.notion.site/bd6eb35928584d1eb5c11f05299f749b)
+FE&BE | 이미지 업로드 및 파일 생성 | [노션](https://kunlees.notion.site/FE-BE-37535943b4274ac8ab15e13036a970bf)
 FE (admin) | 폴더 및 컴포넌트 설명 |
 FE (admin) | 재사용 되는 컴포넌트 사용법 |
 FE (admin) | Context Api를 이용한 전역 상태 관리 |

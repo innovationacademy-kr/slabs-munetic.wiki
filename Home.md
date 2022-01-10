@@ -23,7 +23,7 @@ date | content | keyword
 22-01-05 | [5주차_팀회의(1)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220105%5D05_%ED%8C%80%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D(1))|
 22-01-10 | [6주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220110%5D-6%EC%A3%BC%EC%B0%A8_%EC%A0%95%EA%B8%B0%ED%9A%8C%EC%9D%98-%ED%9A%8C%EC%9D%98%EB%A1%9D) |
 
-## 프로젝트 관련 자료
+## 프로젝트 1팀 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-
 FE | vite-react 세팅 | [노션](https://kunlees.notion.site/vite-react-87c9f96587bd4551bc60b765b410ed4b)

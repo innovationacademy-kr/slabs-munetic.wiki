@@ -32,21 +32,22 @@ https://hoing.io/archives/4491
 해당 명령어를 crontab에 등록하여 자동화 시도
 
 ## build.sh... 파일들
-
 ```shell
 #!/bin/bash
-cd develop
+cd main
 sudo /usr/local/bin/docker-compose down
-git pull origin develop
-cp ../dev.env .env
-cd ~/develop/munetic_admin
-~/.nvm/versions/node/v17.2.0/bin/npm i
-cd ~/develop/munetic_app
-~/.nvm/versions/node/v17.2.0/bin/npm i
-cd ~/develop/munetic_express
-~/.nvm/versions/node/v17.2.0/bin/npm i
+git stash
+git stash clear
+git pull origin main
+cp ../main.env .env
+cd ~/main/munetic_admin
+npm i
+cd ~/main/munetic_app
+npm i
+cd ~/main/munetic_express
+npm i
 cd ..
-sudo /usr/local/bin/docker-compose up -d --build
+sudo /usr/local/bin/docker-compose -f docker-compose.yaml -f network-main.yaml up -d --build
 ```
 dev는 루트에 dev.env를 두고 .env로 복사하여 돌립니다.
 package-lock.json파일이 없으면 에러가 나기 때문에 npm을 한 번 해주고 돌립니다.

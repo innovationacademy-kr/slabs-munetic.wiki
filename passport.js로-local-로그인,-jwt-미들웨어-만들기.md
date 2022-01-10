@@ -18,6 +18,9 @@ Passport 활용법만 알고 있으면 인증/인가 로직을 간편하게 구�
 
 인증/인가 api가 앱/어드민이 구분되어있기 때문에 각 3개, 총 6개의 인증 관련 패스포트 로직이 개발되어있습니다.
 
+***
+
+
 ## 💡 Passport.js로 local 로그인 구현하기
 
 ### 0️⃣ 패스포트 init
@@ -95,6 +98,108 @@ export const login: RequestHandler = (req, res, next) => {
   }
 };
 ```
-### 
+### 4️⃣ 라우터 연결
+컨트롤러와 api 경로를 연결합니다.
+```ts
+//auth.routes.ts
+import * as Auth from '../controllers/auth.controller';
+router.post('/login', Auth.login);
+```
 
 ## 💡 Passport.js로 jwt 인가 미들웨어 구현하기
+현 프로젝트에서 클라이언트에 제공하는 accessToken과 refreshToken에는 login_id와 id 정보가 담겨있습니다. jwt Strategy는 이 토큰을 해독해 내부 payload로 들어있는 login_id와 id 정보를 콜백함수로 전달하는 역할을 수행합니다. 작동방식은 local 로그인 방식과 유사합니다. 여기선 accessToken 인가를 담당하는 jwt 미들웨어를 기준으로 설명합니다. refreshToken도 방식을 같지만 StrategyOptions을 다르게 설정해주어야 합니다.
+
+### 0️⃣ jwt Strategy 인스턴스 생성
+jwt Strategy또한 두가지 인자를 받습니다. 첫번째는 Strategy 옵션입니다. 토큰을 복호화할 옵션값을 의미합니다. 두번째 함수는 토큰옵션 복호화해 얻은 jwt payload 값을 이용해 해당 유저가 db에 존재하는지를 조회하는 콜백함수가 들어옵니다.
+
+jwt Strategy 옵션을 여러가지가 있습니다. 직접 만들어 사용할 수도 있습니다. 클라이언트 요청에 토큰이 어떤 방식으로 담겨있는지에 따라 적절한 것을 사용하면 됩니다. 현 프로젝트의 경우 accessToken이 Authorization 헤더에 Bearer 형식으로 담겨오기 때문에 `fromAuthHeaderAsBearerToken()`이라는 옵션값을 사용하였습니다.
+
+```ts
+import { ExtractJwt, Strategy, StrategyOptions } from 'passport-jwt';
+
+export const accessOpts: StrategyOptions = {
+  jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), //헤더 bearer 토큰 옵션값
+  ignoreExpiration: false, // 만기된 토큰인지 판별하는 옵션
+  secretOrKey: access_secret, // 환경변수로 등록되어있는 토큰 secret key 
+};
+
+//accessOpts에서 걸러지면 자동으로 401 UNATHORIZED가 응답
+//accessOpts에서 통과된 요청은 payload정보를 Strategy 콜백함수로 전달
+
+const JwtStrategyCallback = async (
+  jwt_payload: { sub: any; login_id: any },
+  done: any,
+) => {
+  const [user] = await UserService.searchActiveUser({ // 넘어온 payload로 db 조회
+    login_id: jwt_payload.login_id,
+    type: {
+      [Op.or]: ['Tutor', 'Student'],
+    },
+  });
+  if (user) {
+    return done(null, user.toJSON()); // db에 유저가 존재하면 done함수 두번째 인자로 해당 정보를 전달
+  } else {
+    return done(null, false); // 자동으로 401 UNATHORIZED 응답
+  }
+};
+
+
+export const JwtAccessStrategy = () =>
+  new Strategy(accessOpts, JwtStrategyCallback);
+```
+
+이렇게 StrategyCallback 까지 통과되면 done함수 두번째인자로 들어있는 정보는 다음 컨트롤러 함수에 req.user 객체 생성돼 전달된다. 타입 스크립트에서는 req.user 타입을 직접 지정해주어야 해당 정보에 접근할 수 있다.
+
+### 1️⃣ req.user 객체 타입 지정
+```ts
+// @types/express.d.ts
+declare module Express {
+  export interface Request {
+    user?: {
+      login_id: string;
+      id: number;
+      login_password?: string;
+      type: string;
+    };
+  }
+}
+```
+위 생성 타입을 tsc가 컴파일시 반영할 수 있도록 tsconfig.json도 수정해준다.
+```json
+"typeRoots": [
+      "./src/@types",
+      "./node_modules/@types"
+    ]
+```
+### 2️⃣ strategy 호출
+```
+// routes/index.ts
+
+passport.use('local', LocalStrategy()); 
+passport.use('jwt', JwtAccessStrategy());
+```
+
+### 3️⃣ 컨트롤러 생성
+jwt Strategy는 인가가 필요한 모든 컨트롤러에 미들웨어로 사용할 수 있다. 만약 요청을 보낸 유저의 정보가 필요하다면 req.user 정보를 활용할 수 있다. 다음은 예시이다.
+```ts
+export const editUserProfile: RequestHandler = async (req, res, next) => {
+  try {
+    let result: ResJSON;
+    const user = (await UserService.editUserById(
+      Number(req.user.id), //req.user정보 사용
+      req.body,
+    )) as any;
+    result = new ResJSON('유저 프로필을 수정하는데 성공하였습니다.', user);
+    res.status(Status.OK).json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+### 4️⃣ 라우터 연결
+아래와 같이 라우터를 생성하면 해당 경로로 들어오는 모든 요청은 jwt Strategy와 콜백 함수를 통해 인가 과정을 거친다. jwt passport는 기본적으로 session 사용을 디폴트로 하고 있기 때문에 session을 사용하지 않은 상태에서 session:false설정을 해주지 않으면 에러를 발생시킨다. 필자는 매 요청마다 `passport.authenticate('jwt', {session:false})` 이렇게 적기 번거로워 이름이 짧은 함수로 한번 더 감싸 사용했다. 
+```ts
+router.get('/', passport.authenticate('jwt', {session:false}), 컨트롤러 함수); 
+```
+
+끗!

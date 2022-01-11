@@ -13,9 +13,12 @@ Unit test는 각 함수들이 독립적인 환경에서 제 기능을 수행하�
 
 Integration test는 내부 서버를 구동해 실제로 DB와 연결하고 주어진 요청에 대해 기대한 응답이 제대로 출력되는지를 확인하는 테스트입니다. Unit test는 각 함수의 기능을 독립적으로 테스트했다면 Integration test는 함수들 간의 상호작용을 통해 발생하는 결과까지 테스트 해볼 수 있습니다. 
 
+
+***
+
 ## 💡 TDD 실습
 
-### 0️⃣ 설치 및 세팅
+## 💻 설치 및 세팅
 이 프로젝트에서 사용한 테스트 모듈은 다음과 같습니다.
 - jest
 - supertest
@@ -52,7 +55,8 @@ tsconfig.json에 test 관련 폴더와 파일은 exclude로 지정해 컴파일�
 
 ***
 
-### 1️⃣ test 모듈 기본 문법
+## 💻 test 모듈 기본 문법
+### 0️⃣ 테스트 파일 생성
 - 테스트 파일은 `*.test.ts` 로 작성합니다.
 ```ts
 // 기본 틀
@@ -62,8 +66,8 @@ describe('Utils test', () => {
   })
 })
 ```
-- describe() : 실행할 테스트를 종류별로 구획화 하는 기능을 합니다. 첫번째 인자로 테스트를 설명하는 디스크립션을 문자열로 넣고, 두번째 인자로 실행할 테스트들을 담고있는 콜백 함수를 넣습니다.
-- it(), test() : it과 test는 동일하게 동작합니다. 무엇을 사용해도 무방합니다. describe처럼 첫번째 인자로 test에 대한 description을 두번째 인자로 콜백함수를 받습니다.
+
+### 1️⃣ 기본 함수
 ```ts
 //src/app/Utils.ts
 export class Utils {
@@ -82,6 +86,8 @@ describe('Utils test', () => {
   })
 })
 ```
+- describe() : 실행할 테스트를 종류별로 구획화 하는 기능을 합니다. 첫번째 인자로 테스트를 설명하는 디스크립션을 문자열로 넣고, 두번째 인자로 실행할 테스트들을 담고있는 콜백 함수를 넣습니다.
+- it(), test() : it과 test는 동일하게 동작합니다. 무엇을 사용해도 무방합니다. describe처럼 첫번째 인자로 test에 대한 description을 두번째 인자로 콜백함수를 받습니다.
 - expect() : 테스트할 변수를 인자로 받습니다.
 - toBe() : 테스트로 나와야할 결과값을 인자로 받습니다.
 `expect(result) toBe('ABC')`를 우리 말로 해석해보면 result의 값이 'ABC'이기를 기대한다 라는 뜻이 됩니다. result가 기대한대로 'ABC'값이 나오면 test는 통과할 것이고 그렇지 않으면 test는 실패합니다.
@@ -92,7 +98,7 @@ test('객체의 내용이 같은지를 확인하려면 toEqual을 써야 한다'
   expect(obj).toEqual({ name: 'John' }) // true
 })
 ```
-- jest hooks(beforeAll, beforeEach, afterAll, afterEach)
+### 2️⃣ jest hooks(beforeAll, beforeEach, afterAll, afterEach)
 ```ts
 import { Utils } from '../app/Utils'
 
@@ -112,11 +118,41 @@ describe('Utils test', () => {
 })
 // afterAll과 afterEach 또한 테스트가 실행된 후 실행된다는 점만 제외하고 beforeAll과 beforeEach 동작방식과 동일합니다.
 ```
+###  error test
+
+에러 테스트는  테스트할 함수를 다시 함수로 감싸거나 try catch로 분기를 내 테스트할 수 있습니다. 
+```ts
+// 함수로 감싼 방법
+test.only('test invlaid URL', () => { //test.only는 이 테스트만 테스트 하겠다는 뜻
+    function expectError(){
+      Utils.parserl('');
+    }
+    expect(expectError).toThrowError(); // 위 함수가 에러를 던지는지 여부를 확인한다.
+    expect(expectError).toThrow('Empty Url'); //에러 메세지를 비교할 수도 있다.
+  })
+
+// 화살표 함수 사용
+test.only('test invlaid URL', () => {
+  expect(() => {
+    Utils.parseUrl('')
+  }).toThrowError() // 위 함수가 에러를 던지는지 여부를 확인한다.
+})
+
+//try catch
+test.only('test invlaid URL', () => {
+  try {
+    Utils.parseUrl('')
+  } catch (error) {
+    expect(error).toBeInstanceOf(Error)
+    expect(error).toHaveProperty('message', 'Empty Url')
+  }
+})
+```
 
 ***
 
 ### 2️⃣ Unit test 작성
-- 함수 기능 정의
+#### 함수 기능 정의
 login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를 판별하는 함수를 만들기로 합니다. 이 함수가 수행해야할 기능을 간단하게 정의합니다.
 ```
 - 이 함수의 이름은 loginSearch이다.
@@ -131,14 +167,21 @@ login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를
 ```ts
 //tests/unit/user.service.test.ts
 
-import { loginSearch } from '../../user.service.ts'
+import { loginSearch } from '../../user.service.ts' //테스트할 함수를 불러옵니다.
 
-describe('로그인: loginSearch unit test', () => {
-
-)
+describe('로그인: loginSearch unit test', () => { //테스트 디스크립션을 작성합니다.
 ```
 
+> 이 함수는 인자로 login_id 키값을 가진 객체를 받는다.
+```ts
+import { loginSearch } from '../../user.service.ts'
 
+describe('로그인: loginSearch unit test', () => { //인자를 임의로 설정합니다.
+  const userInfo = {
+    login_id: 'chaepark',
+  };
+)
+```
 
 
 

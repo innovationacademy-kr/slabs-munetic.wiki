@@ -196,6 +196,7 @@ export const editUserProfile: RequestHandler = async (req, res, next) => {
     next(err);
   }
 }
+```
 
 ### 4️⃣ 라우터 연결
 아래와 같이 라우터를 생성하면 해당 경로로 들어오는 모든 요청은 jwt Strategy와 콜백 함수를 통해 인가 과정을 거치게 됩니다. jwt passport는 기본적으로 session 사용을 디폴트로 하고 있기 때문에 session:false 설정을 추가로 해주었습니다. 저는 매 요청마다 `passport.authenticate('jwt', {session:false})` 이렇게 적기 번거로워 이름이 짧은 함수로 한번 더 감싸 사용했습니다.

@@ -234,7 +234,7 @@ describe('로그인: loginSearch unit test', () => {
 ***
 
 ### 3️⃣ req,res,next를 인자로 받는 함수의 unit test
-req,res,next를 인자로 받는 함수도 Unit test를 할 때 인자의 값을 임으로 설정해주어야 한다. 이때 `node-mocks-http`라는 모듈을 사용해 req,res,next를 mocking해 사용할 수 있다. 
+req,res,next를 인자로 받는 함수도 Unit test를 할 때 인자의 값을 임으로 설정해주어야 합니다. 이때 `node-mocks-http`라는 모듈을 사용해 req,res,next를 mocking해 사용할 수 있습니다. 
 
 ```ts
 import * as Status from 'http-status';

@@ -205,7 +205,7 @@ describe('로그인: loginSearch unit test', () => {
 ```
 > 조회된 리스트를 리턴한다.
 
-mocking한 findAll 함수는 프로미스 객체를 리턴합니다. `mockResolvedValueOnce()`를 활용해 작업 성공 결과를 리턴하는 함수로 findAll 함수의 결과값을 미리 설정합니다. 여기선 UserInstance라는 더미데이터를 결과값으로 설정하였습니다. 
+mocking한 findAll 함수는 프로미스 객체를 리턴합니다. `mockResolvedValueOnce()`를 활용해 작업 성공 결과를 리턴값으로 findAll 함수의 결과값을 미리 설정합니다. 여기선 UserInstance라는 더미데이터를 결과값으로 설정하였습니다. 
 ```ts
 import { loginSearch } from '../../user.service.ts'
 import { User } from '../../models/user.model';

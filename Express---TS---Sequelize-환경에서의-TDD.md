@@ -118,8 +118,7 @@ describe('Utils test', () => {
 })
 // afterAll과 afterEach 또한 테스트가 실행된 후 실행된다는 점만 제외하고 beforeAll과 beforeEach 동작방식과 동일합니다.
 ```
-###  error test
-
+###  3️⃣ error test
 에러 테스트는  테스트할 함수를 다시 함수로 감싸거나 try catch로 분기를 내 테스트할 수 있습니다. 
 ```ts
 // 함수로 감싼 방법
@@ -151,8 +150,8 @@ test.only('test invlaid URL', () => {
 
 ***
 
-### 2️⃣ Unit test 작성
-#### 함수 기능 정의
+## 💻 Unit test 작성
+### 1️⃣ 함수 기능 정의
 login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를 판별하는 함수를 만들기로 합니다. 이 함수가 수행해야할 기능을 간단하게 정의합니다.
 ```
 - 이 함수의 이름은 loginSearch이다.
@@ -161,7 +160,7 @@ login_id값으로 User테이블을 조회해 해당하는 유저가 있는지를
 - 조회된 리스트를 리턴한다.
 ```
 
-- 정의된 기능을 바탕으로 테스트 작성
+### 2️⃣ 정의된 기능을 바탕으로 테스트 작성
 
 > 이 함수의 이름은 loginSearch이다.
 ```ts
@@ -173,21 +172,105 @@ describe('로그인: loginSearch unit test', () => { //테스트 디스크립션
 ```
 
 > 이 함수는 인자로 login_id 키값을 가진 객체를 받는다.
+함수가 임의로 받게될 인자를 설정합니다.
 ```ts
 import { loginSearch } from '../../user.service.ts'
 
-describe('로그인: loginSearch unit test', () => { //인자를 임의로 설정합니다.
+describe('로그인: loginSearch unit test', () => {
   const userInfo = {
     login_id: 'chaepark',
   };
 )
 ```
 
+> User.findAll 함수를 이용해 인자를 조건으로 걸어 유저가 있는지 조회한다.
 
+먼저 User 모델 클래스를 불러옵니다. Unit test는 외부와 단절돼 독립적인 테스트를 하기 때문에 Sequelize Model을 상속받은 User 클래스처럼 db와 연결되어 작업하는 함수 및 클래스를 바로 사용할 수가 없습니다. 이에 따라 User 클래스와 User.findAll을 mocking해 임의의 함수로 만들어 이 함수가 리턴하는 값을 직접 설정해주어야합니다.
+```ts
+import { loginSearch } from '../../user.service.ts'
+import { User } from '../../models/user.model';
 
+jest.mock('../../models/user'); // User클래스 mocking
+const userFindAll = jest.spyOn(User, 'findAll'); // findAll 함수 mocking
+
+describe('로그인: loginSearch unit test', () => {
+  const userInfo = {
+    login_id: 'chaepark',
+  };
+  it('인자로 들어온 조건에 대해 findAll 함수로 조회한다.', async () => {
+    await UserService.search(userInfo);
+    expect(User.findAll).toBeCalled(); // User.findAll 함수를 사용하는지 여부를 체크
+  });
+)
+```
+> 조회된 리스트를 리턴한다.
+
+mocking한 findAll 함수는 프로미스 객체를 리턴합니다. `mockResolvedValueOnce()`를 활용해 작업 성공 결과를 리턴하는 함수로 findAll 함수의 결과값을 미리 설정합니다. 여기선 UserInstance라는 더미데이터를 결과값으로 설정하였습니다. 
+```ts
+import { loginSearch } from '../../user.service.ts'
+import { User } from '../../models/user.model';
+import UserInstance from '../dummy/userInstance';
+
+jest.mock('../../models/user'); // User클래스 mocking
+const userFindAll = jest.spyOn(User, 'findAll'); // findAll 함수 mocking
+
+describe('로그인: loginSearch unit test', () => {
+  const userInfo = {
+    login_id: 'chaepark',
+  };
+  it('인자로 들어온 조건에 대해 findAll 함수로 조회한다.', async () => {
+    await UserService.search(userInfo);
+    expect(User.findAll).toBeCalled(); // User.findAll 함수를 사용하는지 여부를 체크
+  });
+  it('findAll 함수로 조회된 리스트를 리턴한다.', () => {
+    userFindAll.mockResolvedValueOnce([UserInstance]);
+    UserService.search(userInfo).then(data =>
+      expect(data).toStrictEqual([UserInstance]), // 함수의 리턴값이 기댓값과 같은지 비교
+    );
+  });
+)
+```
+만약 작업 실패 결과에 따른 함수 반환 결과를 테스트하고 싶다면 `mockReturnValue(Promise.reject(errorMessage))`처럼 returnValue로 작업 실패 결과를 갖는 Promise 객체를 리턴하면 됩니다.
 ***
 
-### 3️⃣ Integration test 작성
+### 3️⃣ req,res,next를 인자로 받는 함수의 unit test
+req,res,next를 인자로 받는 함수도 Unit test를 할 때 인자의 값을 임으로 설정해주어야 한다. 이때 `node-mocks-http`라는 모듈을 사용해 req,res,next를 mocking해 사용할 수 있다. 
+
+```ts
+import * as Status from 'http-status';
+import * as httpMocks from 'node-mocks-http';
+import ErrorResponse from '../../modules/errorResponse';
+import errorHandler from '../../modules/errorHandler';
+
+describe('module : errorHandler unit test', () => {
+  let req: any, res: any, next: any;
+  const err = new Error('error');
+  const errResponse = new ErrorResponse(
+    Status.BAD_REQUEST,
+    '잘못된 요청입니다.',
+  );
+  beforeEach(() => { //테스트 실행 전 req, res, next mocking
+    req = httpMocks.createRequest();
+    res = httpMocks.createResponse();
+    next = jest.fn();
+  });
+
+  it('err가 ErrorResponse 인스턴스가 아니면 새로운 ErrorResponse 객체를 생성해 응답한다.', async () => {
+    await errorHandler(err, req, res, next);
+    expect(res.statusCode).toBe(Status.INTERNAL_SERVER_ERROR); //res 상태코드 테스트
+    expect(res._getJSONData()).toBe( // res.json 테스트
+      '서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.',
+    );
+  });
+  it('err가 ErrorResponse 인스턴스이면 인스턴스 정보를 사용해 응답한다.', async () => {
+    await errorHandler(errResponse, req, res, next);
+    expect(res.statusCode).toBe(Status.BAD_REQUEST);
+    expect(res._getJSONData()).toStrictEqual(errResponse.message);
+  });
+});
+```
+
+## 💻 Integration test 작성
 
  참고 자료
  - [TypeScript Express에서 세팅하는 JEST](https://velog.io/@cloudjun/Node-TypeScript-Express%EC%97%90%EC%84%9C-%EC%84%B8%ED%8C%85%ED%95%98%EB%8A%94-JEST)

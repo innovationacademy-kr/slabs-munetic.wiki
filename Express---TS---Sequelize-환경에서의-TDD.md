@@ -271,8 +271,79 @@ describe('module : errorHandler unit test', () => {
 ```
 
 ## 💻 Integration test 작성
+Integration test는 위에서 설명한 것 처럼 임의로 서버를 실행해 주어진 조건에서 제대로 동작하는지를 통합적으로 체크해볼 수 있는 테스트입니다. Integration test를 위해서 supertest 모듈을 사용했습니다.
 
- 참고 자료
+### 0️⃣ app 객체 분리
+supertest는 테스트시 서버를 실행시키기 때문에 app 객체가 필요합니다. 본 프로젝트는 원래 app.ts에 app설정과 포트를 실행해 연결하는 것까지 한 파일에 묶여있었습니다. 이렇게 되면 supertest에서 서버를 실행하는 코드와 `app.listen(3030)` 이 충돌해 에러를 발생시킬 수 있습니다.
+```ts
+// app.ts
+import express, { Request, Response } from 'express';
+const app: express.Application = express();
+
+app.get('/', (req: Request, res: Response) => {
+  res.send('Hello, world!');
+});
+
+app.listen(3030);
+```
+이에 따라 앱객체와 포트연결을 다음과 같이 분리했습니다.
+```ts
+// app.ts
+import express, { Request, Response } from 'express';
+const app: express.Application = express();
+
+app.get('/', (req: Request, res: Response) => {
+  res.send('Hello, world!');
+});
+
+export default app;
+```
+```ts
+// server.ts
+import app from './app';
+
+app.listen(3030, () =>
+  console.log(`=============
+          🚀 App listening on the port 3030
+          =============`),
+);
+```
+### 1️⃣ DB 연결
+```ts
+import app from '../../app'; // 앱객체 불러오기
+import request from 'supertest'; // supertest 불러오기
+import { sequelize } from '../../models' // 생성한 Sequelize 인스턴스 불러오기
+
+beforeAll(async () => {
+  try {
+    await sequelize.sync({ force: false }); //DB 연결
+  } catch (e) {
+    console.log(e);
+  }
+});
+```
+
+### 2️⃣ 테스트 코드 작성
+```ts
+describe('회원가입 POST + /signup', () => {
+    it('회원가입이 완료되면 회원정보가 반환된다.', async () => {
+      const response = await request(app) // api, body정보를 담은 요청이 들어왔을 때 응답을 변수에 담음
+        .post('/api/auth/signup') // 테스트할 api 경로
+        .send({ ...userInfo }); // req.body 내용
+      expect(response.statusCode).toBe(Status.CREATED); //상태코드 비교
+      expect(response.body.message).toBe('request success'); //응답 메세지 비교
+      expect(response.body.data.login_id).toBe(userInfo.login_id);
+    });
+  });
+```
+만약 api에 쿼리가 포함되어 있다면 `.send()` 대신 `.query({key:value})` 형태로 작성해 테스트 할 수 있습니다.
+
+## 짧은 회고
+처음 TDD를 개발 과정에 적용해보면서 무수히 많은 시행착오를 겪었습니다. 테스트 코드 작성 중에 발생하는 에러로 테스트 코드 자체를 디버깅하면서 테스트 코드 작성 자체에 대해 회의가 들기도 했습니다. 그러나 테스트 툴 사용에 어느정도 익숙해지면서 TDD의 장점에 공감할 수 있었습니다. 개인적으로 코드 작성 전에 수도 코드나 글로 개발 로직을 정리한 후 개발을 시작하는 편이어서 TDD를 사용하는게 매우 편리했습니다. 그럼에도 불구하고 개발 일정에 쫓겨 TDD를 많이 시도하지 못한 점은 아쉽습니다. 
+
+TDD에 대해 개발자들의 의견이 많이 갈린다고 합니다. 저는 TDD를 하면서 긍정적인 사용 경험을 느꼈지만 오히려 비효율적이고 생산성을 떨어뜨릴 수 있다고 느끼는 팀원도 있었습니다. 각자가 추구하는 방향과 방법에 따라 TDD를 적용해보면 좋을 거 같습니다. 
+
+참고 자료
  - [TypeScript Express에서 세팅하는 JEST](https://velog.io/@cloudjun/Node-TypeScript-Express%EC%97%90%EC%84%9C-%EC%84%B8%ED%8C%85%ED%95%98%EB%8A%94-JEST)
  - [Node.js - Jest 를 이용한 테스팅 (Testing using Jest)](https://lgphone.tistory.com/100)
  - [Supertest 사용법 (2) - 사용 예제](https://velog.io/@modolee/supertest-user-guide-02)

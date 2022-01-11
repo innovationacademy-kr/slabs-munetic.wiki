@@ -40,7 +40,7 @@ BE | DB 설계 (SCHEMA) | [DB 설계](https://github.com/innovationacademy-kr/sl
 BE | Sequelize 세팅 방법 | [Sequelize 세팅 방법](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Sequelize-%EC%84%B8%ED%8C%85-%EB%B0%A9%EB%B2%95)
 BE | Swagger로 API 명세 작성하는 법 | [swagger](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
 BE | Sequelize seed data 생성하기 | [노션](https://kunlees.notion.site/Sequelize-seed-data-34ba2c80515d459da742d2d6666b83ea)
-BE | 미들웨어를 사용한 Error Handling |
+BE | 미들웨어를 사용한 Error Handling | [Error Handling](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%9C-Error-Handling)
 BE | Express/TS/Sequelize 환경에서의 TDD | [jest](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Express---TS---Sequelize-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98-TDD)
 BE | jwt 토큰을 이용한 로그인 구현 로직 | 
 BE | passport.js로 local 로그인, jwt 인가 미들웨어 만들기 | [passport.js](https://github.com/innovationacademy-kr/slabs-munetic/wiki/passport.js%EB%A1%9C-local-%EB%A1%9C%EA%B7%B8%EC%9D%B8,-jwt-%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4-%EB%A7%8C%EB%93%A4%EA%B8%B0)

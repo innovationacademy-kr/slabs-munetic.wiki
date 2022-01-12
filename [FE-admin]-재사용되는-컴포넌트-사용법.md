@@ -294,6 +294,50 @@ export default function MUITableRow(){
 
 
 ## 💡 grid
-### Info/InfoGird
+그리드는 users/:id, admin_users/:id, lessons/:id 에서 사용되고 있습니다.
 <img width="600" alt="스크린샷 2022-01-12 오후 8 15 10" src="https://user-images.githubusercontent.com/50102773/149130133-ed3486f5-6bdb-4682-af89-cd88807f7126.png">
 
+### Info/InfoGird.tsx
+그리드를 담고 있는 컨테이너입니다. 경로에 따라 다른 그리드를 렌더하도록 설계되어 있습니다.
+```tsx
+export default function InfoGrid() {
+  const path = useLocation().pathname;
+  const info = useInfo() as any;
+
+  return (
+    <InfoContainer>
+      {path === `/users/${info!.id}` && <UserGrid />}
+      {path === `/admin_users/${info!.id}` && <UserGrid />}
+      {path === `/lessons/${info!.id}` && <LessonGrid />}
+    </InfoContainer>
+  );
+}
+```
+
+### Info/**/**Grid.tsx
+material-ui에서 제공하는 그리드는 다음과 같이 사용할 수 있습니다. Grid contianer의 spacing은 각 그리드 카드 간의 간격을 의미합니다. Grid width는 12기준입니다. 아래와 같이 그리드를 3, 9로 나누었다면 3:9의 비율로 화면에 렌더됩니다. sx의 mb는 margin-bottom을 의미합니다. Grid내부의 Item은 common폴더의 공통 스타일 컴포넌트 입니다. 그리드 카드 안의 컨텐츠를 감싸는 컨테이너 컴포넌트 입니다.
+```tsx
+//ex
+<Grid container spacing={2} sx={{ flexGrow: 1 }}> 
+ <Grid item xs={3} sx={{ mb: 3 }}>
+        <Item>
+          <OverView />
+        </Item>
+ </Grid>
+ <Grid item xs={9} sx={{ mb: 3 }}>
+        <Item>
+          <UserInfo />
+        </Item>
+ </Grid>
+<Grid container spacing={2} sx={{ flexGrow: 1 }}>
+```
+
+### Info/common/**.tsx
+그리드 컴포넌트에서 자주쓰는 스타일 컴포넌트를 모아놓은 폴더입니다. 
+- <Itme/> 은 그리드 콘텐츠를 감싸는 컨테이너 입니다. 
+- <Title /> 각 컴포넌트의 타이틀 요소의 스타일 컴포넌트입니다.
+![스크린샷 2022-01-13 오전 12 21 21](https://user-images.githubusercontent.com/50102773/149168988-8cb00098-9fbe-4d49-945d-aba422fa5cc0.png)
+- <TextFields/> 는 두 열을 감싸는 텍스트 필드 컨테이너이며 <TextField>는 왼쪽 텍스트, <TextField_>는 오른쪽 텍스트를 의미합니다.
+![스크린샷 2022-01-13 오전 12 21 37](https://user-images.githubusercontent.com/50102773/149168978-e39fcac5-fdef-4d83-af88-26e9ac01ceb7.png)
+
+이상 끝!

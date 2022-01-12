@@ -38,7 +38,7 @@
 - Menu : 메뉴 바와 관련된 컴포넌트들이 위치돼있다.
 - Table : `/users/`,`/users/:id`, `/admin_users`, `/admin_users/:id`, `/lessons/` 페이지에 렌더되는 테이블 컴포넌트를 담고 있다. 각 경로별 테이블의 컬럼과 노출하는 정보 종류가 다르기 때문에 AdminUser, Lesson, User로 세부 폴더를 구분했다.
 
-## 🗂 context 폴더 설명
+## 🗂 contexts 폴더 설명
 ```
 ├─ contexts
 │  ├─ info.tsx

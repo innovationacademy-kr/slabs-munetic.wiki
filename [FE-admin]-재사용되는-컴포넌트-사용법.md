@@ -334,10 +334,11 @@ material-ui에서 제공하는 그리드는 다음과 같이 사용할 수 있�
 
 ### Info/common/**.tsx
 그리드 컴포넌트에서 자주쓰는 스타일 컴포넌트를 모아놓은 폴더입니다. 
-- <Itme/> 은 그리드 콘텐츠를 감싸는 컨테이너 입니다. 
-- <Title /> 각 컴포넌트의 타이틀 요소의 스타일 컴포넌트입니다.
+- `<Itme/>` 은 그리드 콘텐츠를 감싸는 컨테이너 입니다. 
+- `<Title />` 각 컴포넌트의 타이틀 요소의 스타일 컴포넌트입니다.
 ![스크린샷 2022-01-13 오전 12 21 21](https://user-images.githubusercontent.com/50102773/149168988-8cb00098-9fbe-4d49-945d-aba422fa5cc0.png)
-- <TextFields/> 는 두 열을 감싸는 텍스트 필드 컨테이너이며 <TextField>는 왼쪽 텍스트, <TextField_>는 오른쪽 텍스트를 의미합니다.
+
+- `<TextFields/>` 는 두 열을 감싸는 텍스트 필드 컨테이너이며 `<TextField>`는 왼쪽 텍스트, `<TextField_>`는 오른쪽 텍스트를 의미합니다.
 ![스크린샷 2022-01-13 오전 12 21 37](https://user-images.githubusercontent.com/50102773/149168978-e39fcac5-fdef-4d83-af88-26e9ac01ceb7.png)
 
 이상 끝!

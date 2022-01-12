@@ -30,7 +30,7 @@ INFO | 커밋/이슈 템플릿 | [링크](https://github.com/innovationacademy-k
 INFO | 브랜치 관리 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%EB%B8%8C%EB%9E%9C%EC%B9%98-%EA%B4%80%EB%A6%AC-(GitFlow))
 INFO | 버전 정보 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%EB%B2%84%EC%A0%84-%EC%A0%95%EB%B3%B4)
 INFO | 주의 사항 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%EC%A3%BC%EC%9D%98-%EC%82%AC%ED%95%AD)
-INFO | 기술 스택 | [링크]()
+INFO | 기술 스택 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 FE | vite-react 세팅 | [노션](https://kunlees.notion.site/vite-react-87c9f96587bd4551bc60b765b410ed4b)
 FE | vite-react 환경에서의 TDD 세팅 | [노션](https://kunlees.notion.site/Vite-TDD-d9ba5de219b0489699a824e1709b62d7)
 FE | 앱 상단 바 버튼 이벤트 구현 | [노션](https://kunlees.notion.site/a925f844eafc445cb5491aee14645408)

@@ -52,4 +52,4 @@ export default function InfoProvider({ children }: Props) {
 ```
 이상 끝!
 
-[참고 자료][리덕스 잘 쓰고 계시나요? - 벨로퍼트/리디북스](https://ridicorp.com/story/how-to-use-redux-in-ridi/)
+[참고 자료][리덕스 잘 쓰고 계시나요? - 벨로퍼트/리디](https://ridicorp.com/story/how-to-use-redux-in-ridi/)

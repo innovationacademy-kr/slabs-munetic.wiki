@@ -39,7 +39,7 @@ FE | 공통 Input 컴포넌트 validation 옵션 | [노션](https://kunlees.noti
 FE&BE | 이미지 업로드 및 파일 생성 | [노션](https://kunlees.notion.site/FE-BE-37535943b4274ac8ab15e13036a970bf)
 FE (admin) | 폴더 및 컴포넌트 설명 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BFE-admin%5D-src-%EB%82%B4%EB%B6%80-%ED%8F%B4%EB%8D%94-%EB%B0%8F-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%84%A4%EB%AA%85)
 FE (admin) | 재사용 되는 컴포넌트 사용법 |
-FE (admin) | Context Api를 이용한 전역 상태 관리 |
+FE (admin) | Context Api를 이용한 전역 상태 관리 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BFE-admin%5D-Context-Api%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%A0%84%EC%97%AD-%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC)
 BE | DB 설계 (SCHEMA) | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/DB-%EC%84%A4%EA%B3%84)
 BE | Sequelize 세팅 방법 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Sequelize-%EC%84%B8%ED%8C%85-%EB%B0%A9%EB%B2%95)
 BE | Swagger로 API 명세 작성하는 법 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Swagger%EB%A1%9C-API-%EB%AA%85%EC%84%B8-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)

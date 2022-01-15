@@ -188,13 +188,16 @@ WORKDIR /app                          # 명령들을 실행할 디렉토리를 �
 
 ENV PATH /app/node_modules/.bin:$PATH # 이미지 내 환경변수를 지정합니다.
 
-COPY . .                              # host의 .디렉토리에 있는 파일을 이미지 내의 .디렉토리 폴더로 복사합니다.
+COPY . .                              # host의 .디렉토리에 있는 파일을 이미지 내의 .디렉토리 폴더로 복사합니다. .dockerignore를 참조하여 제외시킵니다.
 RUN npm i                             # 현재 WORKDIR에서 npm i를 실행합니다.
 
 ENTRYPOINT ["./entrypoint.sh"]        # 이미지가 구동될 때 실행되는 명령어인 entrypoint를 설정해줍니다.
 CMD ["run", "start:dev"]              # entrypoint의 인자가 되는 cmd를 설정해줍니다.
 ```
 각 instruction이 실행될 때마다 layer가 생성되게 됩니다.
+
+## 🙅 .dockerignore
+이미지 내부로 파일을 복사할 때 복사되길 원하지 않는 파일이 있을 수 있습니다. git의 .gitignore과 비슷하게 .dockerignore파일에 복사되길 원하지 않는 파일과 폴더의 목록을 넣어둘 수 있습니다. 예를 들어서 Dockerfile 자체일 수 있습니다.
 
 ## 👣 instruction
 Dockerfile을 구성하는 instruction에 대해 알아보도록 하겠습니다.
@@ -204,11 +207,18 @@ Dockerfile을 구성하는 instruction에 대해 알아보도록 하겠습니다
 - `LABEL <key>=<value>`
   - 키와 값 쌍으로 이루어진 메타데이터입니다. 이미지 내용에는 영향을 미치지 않습니다.
   - 예시
-    - `LABEL maintainer=sathsara@mydomain.com`
+    - `LABEL maintainer=maintainer@domain.com`
     - `LABEL version=1.0`
     - `LABEL environment=dev`
 - `RUN <command>`
-  - `<command>`를 이미지 내부에서 실행합니다.
+- `RUN ["executable", "param1", "param2"]`
+  - `<command>` 또는 `executable param1 param2`를 이미지 내부에서 실행합니다.
+  - 기본적으로 '\'에서 실행되며, 'WORKDIR'이 설정되어있다면 그곳에서 실행됩니다.
+  - `\`로 커맨드 상에서 줄을 바꿀 수 있습니다.
+- `CMD ["executable","param1","param2"]` - entrypoint가 없을 때
+- `CMD ["param1","param2"]` - entrypoint가 있을 때
+- `CMD command param1 param2` - 'shell' form
+  - 
 
 # 🐙 docker-compose
 

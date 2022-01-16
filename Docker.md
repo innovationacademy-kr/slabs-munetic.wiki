@@ -210,15 +210,43 @@ Dockerfile을 구성하는 instruction에 대해 알아보도록 하겠습니다
     - `LABEL maintainer=maintainer@domain.com`
     - `LABEL version=1.0`
     - `LABEL environment=dev`
+- `WORKDIR /path/to/workdir`
+  - `RUN`이나 `COPY`같은 intruction을 실행할 디렉토리를 설정합니다.
 - `RUN <command>`
 - `RUN ["executable", "param1", "param2"]`
   - `<command>` 또는 `executable param1 param2`를 이미지 내부에서 실행합니다.
   - 기본적으로 '\'에서 실행되며, 'WORKDIR'이 설정되어있다면 그곳에서 실행됩니다.
   - `\`로 커맨드 상에서 줄을 바꿀 수 있습니다.
+- `ENTRYPOINT ["executable", "param1", "param2"]` - 'exec' form
+- `ENTRYPOINT <command>` - 'shell' form
+  - 이미지가 컨테이터로 띄워질 때 최초로 실행될 명령어를 설정합니다.
+  - 'CMD'나 docker run으로 실행되는 명령어는 entrypoint의 인자가 됩니다.
+  - entrypoint가 없으면 'CMD'나 `docker run`에 지정된 명령어가 최초 실행됩니다.
+  - cmd와는 다르게 이미지를 수정하지 않고서는 수정이 불가능합니다.
 - `CMD ["executable","param1","param2"]` - entrypoint가 없을 때
-- `CMD ["param1","param2"]` - entrypoint가 있을 때
-- `CMD command param1 param2` - 'shell' form
-  - 
+- `CMD ["param1", "param2"]` - entrypoint가 있을 때
+- `CMD <command>` - 'shell' form
+  - `docker run`에 cmd가 없을 시의 기본 커맨드를 지정합니다.
+  - entrypoint와는 달리 명령어로 대체 가능합니다.
+- `COPY [--chown=<user>:<group>] <src>... <dest>`
+- `COPY [--chown=<user>:<group>] ["<src>",... "<dest>"]`
+  - `[--chown]`부분은 생략이 가능합니다. 특정 유저와 그룹의 소유자로 디렉토리와 파일을 생성합니다.
+  - 여러 개의 파일과 디렉토리를 한 번에 dest 디렉토리(혹은 파일)로 옮겨줍니다.
+- `ADD [--chown=<user>:<group>] <src>... <dest>`
+- `ADD [--chown=<user>:<group>] ["<src>",... "<dest>"]`
+  - COPY의 기능을 포함하고 있습니다.
+  - `<src>`에 url이나 tar파일이 올 수 있습니다.
+- `ENV <key>=<value> ...`
+  - 환경변수를 설정합니다.
+  - 여러 개의 환경변수를 한 번에 설정할 수 있습니다.
+  - 만들어진 컨테이너에는 환경변수가 상속됩니다.
+- `ARG <name>[=<default value>]`
+  - Dockerfile 빌드 과정에서만 사용될 변수를 설정합니다.
+  - `docker build --build-arg <name>=<value>`같은 형식으로 빌드 시 값을 설정해줄 수 있습니다.
+  - 완성된 이미지에 값이 남지 않습니다.
+- `EXPOSE <port> [<port>/<protocol>...]`
+  - 만들어질 컨테이너의 포트를 노출시킵니다.
+  - 이 명령어를 사용하지 않아도 `docker run -p <port>:<port>/protocol>` 명령어를 사용하여 컨테이너를 만들 때 노출시킬 수 있습니다.
 
 # 🐙 docker-compose
 

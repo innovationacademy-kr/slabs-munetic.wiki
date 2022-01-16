@@ -250,10 +250,3 @@ Dockerfile을 구성하는 instruction에 대해 알아보도록 하겠습니다
 
 # 🐙 docker-compose
 
-# ▶️ GitHub Actions
-
-## ⚫️ .github
-
-## 🌪 workflows
-
-# 📙 EC2 서버 설정

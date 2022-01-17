@@ -51,3 +51,4 @@ BE | jwt 토큰을 이용한 로그인 구현 로직 | [링크](https://github.c
 BE | passport.js로 local 로그인, jwt 인가 미들웨어 만들기 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/passport.js%EB%A1%9C-local-%EB%A1%9C%EA%B7%B8%EC%9D%B8,-jwt-%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 배포 | Docker | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Docker)
 배포 | EC2 서버 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/EC2-%EC%84%9C%EB%B2%84-%EC%84%B8%ED%8C%85)
+proxy| nginx 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/munetic_proxy-설정)

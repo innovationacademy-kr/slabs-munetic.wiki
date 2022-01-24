@@ -4,6 +4,7 @@ Welcome to the slabs-munetic wiki!
 :-|:-
 <b>멘토</b> | <b>gwangnamheo</b>
 프로젝트 1팀 | kunlee / jolim / chaepark
+프로젝트 2팀 | joopark / seohchoi / sungkim
 
 ## 프로젝트 1팀 회의록
 date | content | keyword
@@ -52,3 +53,8 @@ BE | passport.js로 local 로그인, jwt 인가 미들웨어 만들기 | [링크
 배포 | Docker | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/Docker)
 배포 | EC2 서버 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/EC2-%EC%84%9C%EB%B2%84-%EC%84%B8%ED%8C%85)
 proxy| nginx 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/munetic_proxy-설정)
+
+## 프로젝트 2팀 회의록
+date | content | keyword
+-|-|-
+22-01-24 | [1주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B110124%5D01_회의록) |

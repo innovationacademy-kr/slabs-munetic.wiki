@@ -58,3 +58,4 @@ proxy| nginx 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-mun
 date | content | keyword
 -|-|-
 22-01-24 | [1주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220124%5D01_회의록) |
+22-01-26 | [1주차_정기회의_2](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220126%5D-01_회의록-2) | 

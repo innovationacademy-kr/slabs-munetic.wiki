@@ -59,3 +59,8 @@ date | content | keyword
 -|-|-
 22-01-24 | [1주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220124%5D01_회의록) |
 22-01-26 | [1주차_정기회의_2](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220126%5D-01_회의록-2) | 
+
+## 프로젝트 2팀 관련 자료
+카테고리 | 내용 |링크
+:-|:-|:-
+BE | 데이터베이스 구조 및 ERD | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-데이터베이스-구조-및-ERD)

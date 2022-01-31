@@ -64,3 +64,4 @@ date | content | keyword
 카테고리 | 내용 |링크
 :-|:-|:-
 BE | 데이터베이스 구조 및 ERD | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-데이터베이스-구조-및-ERD)
+BE | Sequelize 외래 키 설정 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-Sequelize-외래-키-설정)

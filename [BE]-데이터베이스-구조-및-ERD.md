@@ -25,4 +25,4 @@
     - 현재는 노션, typora, gitlab 등이 지원하며 GitHub에선 2022년 초 지원 예정입니다.
         - https://github.com/github/roadmap/issues/372
         - 지원 전까지는 ERD를 캡쳐하여 업로드 할 것이고 지원하게 된다면 ER 다이어그램의 원본 코드를 업로드 할 예정입니다.
-        - [이미지 링크](https://ibb.co/Xxn31C9)
+        - [이미지 링크](https://ibb.co/fkDqW0M)

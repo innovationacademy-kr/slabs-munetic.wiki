@@ -33,4 +33,4 @@ HTTP 요청-응답을 처리하는 것은 다음 흐름을 따릅니다.
     - express의 Router 함수를 호출하여 요청 메소드, 요청 URI, URI 파라미터, 요청 시 호출할 미들웨어 함수들을 정의합니다.
     - JWT Authorization이 필요한 경우 jwt 미들웨어도 붙여야 합니다.
     - `src/routes/라우트명.routes.ts` 의 위치에 정의하고 나서 `src/routes/index.ts` 파일에 새로 추가한 라우트를 추가해야 합니다.
-- 이후 curl이나 postman 등으로 요구사항에 맞게 구현되었는지 테스트합니다.
+- 이후 curl이나 postman 등으로 요구사항에 맞게 구현되었는지 테스트하며 새로 추가한 HTTP API에 대해 swagger API 명세를 추가합니다.

@@ -66,6 +66,7 @@ date | content | keyword
 22-02-07 | [3주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220207%5D03_회의록) | 
 22-02-10 | [3주차_정기회의_2](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_2) | 
 22-02-11 | [3주차_정기회의_3](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_3) |
+22-02-14 | [4주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/4주차_정기회의) |
 
 ## 프로젝트 2팀 관련 자료
 카테고리 | 내용 |링크

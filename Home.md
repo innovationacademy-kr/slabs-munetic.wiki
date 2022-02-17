@@ -1,6 +1,9 @@
+# 개요
 Welcome to the slabs-munetic wiki!
 
 slabs-munetic은 오픈 소스로 개발되는 음악레슨 매칭앱입니다. 총 네 개의 팀이 세 번의 사이클을 돌면서 프로젝트를 이어받으며 달리는 프로젝트입니다. 실제 출시를 목표로 달리고 있습니다.
+
+프로젝트의 대한 시나리오 및 figma는 [링크](https://github.com/innovationacademy-kr/slabs-munetic/tree/develop/docs) 에서 확인하실 수 있습니다.
 
 ## Intro
 참여기업 |MUTATION(박현재 대표님)

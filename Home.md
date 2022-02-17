@@ -9,6 +9,12 @@ slabs-munetic은 오픈 소스로 개발되는 음악레슨 매칭앱입니다. 
 프로젝트 1팀 | kunlee / jolim / chaepark
 프로젝트 2팀 | joopark / seohchoi / sungkim
 
+## 실행 방법
+WIP
+
+## 단위 기능 목록
+WIP
+
 ## 프로젝트 1팀 회의록
 date | content | keyword
 -|-|-

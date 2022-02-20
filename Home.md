@@ -80,6 +80,6 @@ date | content | keyword
 ## 프로젝트 2팀 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-
-BE | 데이터베이스 구조 및 ERD | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-데이터베이스-구조-및-ERD)
+BE | 데이터베이스 구조 및 ERD | [링크](https://github.com/innovationacademy-kr/slabs-munetic/blob/develop/munetic_database/README.md)
 BE | Sequelize 외래 키 설정 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-Sequelize-외래-키-설정)
 BE | HTTP API 추가 절차 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-HTTP-API-추가-절차)

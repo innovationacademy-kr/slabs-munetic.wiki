@@ -8,7 +8,7 @@ slabs-munetic은 오픈 소스로 개발되는 음악레슨 앱입니다. 총 �
 ## Intro
 참여기업 |MUTATION
 :-|:-
-<b>멘토</b> | <b>gwangnamheo</b>
+<b>멘토</b> | <b></b>
 프로젝트 1팀 | kunlee / jolim / chaepark
 프로젝트 2팀 | joopark / seohchoi / sungkim
 

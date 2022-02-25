@@ -69,13 +69,15 @@ proxy| nginx 세팅 | [링크](https://github.com/innovationacademy-kr/slabs-mun
 ## 프로젝트 2팀 회의록
 date | content | keyword
 -|-|-
-22-01-24 | [1주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220124%5D01_회의록) |
-22-01-26 | [1주차_정기회의_2](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220126%5D-01_회의록-2) | 
-22-02-03 | [2주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220203%5D-2주차_정기회의) | 
-22-02-07 | [3주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220207%5D03_회의록) | 
-22-02-10 | [3주차_정기회의_2](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_2) | 
-22-02-11 | [3주차_정기회의_3](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_3) |
-22-02-14 | [4주차_정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/4주차_정기회의) |
+22-01-24 | [1주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220124%5D01_회의록) |
+22-01-26 | [1주차 정기회의 (2)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220126%5D-01_회의록-2) | 
+22-02-03 | [2주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220203%5D-2주차_정기회의) | 
+22-02-07 | [3주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5B220207%5D03_회의록) | 
+22-02-10 | [3주차 정기회의 (2)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_2) | 
+22-02-11 | [3주차 정기회의 (3)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3주차_정기회의_3) |
+22-02-14 | [4주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/4주차_정기회의) |
+22-02-21 | [5주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/5주차_정기회의) | 마무리
+22-02-24 | [5주차 정기회의 (2)](https://github.com/innovationacademy-kr/slabs-munetic/wiki/5주차_정기회의_1) | 마무리
 
 ## 프로젝트 2팀 관련 자료
 카테고리 | 내용 |링크

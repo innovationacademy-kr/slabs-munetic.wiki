@@ -10,7 +10,7 @@ slabs-munetic은 오픈 소스로 개발되는 앱입니다. 총 네 개의 팀�
 :-|:-
 <b>멘토</b> | <b>김수보 멘토님</b>
 프로젝트 1팀 | kunlee / jolim / chaepark
-프로젝트 2팀 | joopark / seohchoi / sungkim
+프로젝트 2팀 | joopark / sungkim
 
 ## 실행 방법
 WIP

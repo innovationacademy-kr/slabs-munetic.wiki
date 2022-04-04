@@ -86,3 +86,4 @@ BE | 데이터베이스 구조 및 ERD | [링크](https://github.com/innovationa
 BE | Sequelize 외래 키 설정 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-Sequelize-외래-키-설정)
 BE | HTTP API 추가 절차 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/%5BBE%5D-HTTP-API-추가-절차)
 Proxy/infra | 개발 도메인과 배포 도메인 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/개발-도메인과-배포-도메인)
+기타 | joopark 회고록 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/joopark-회고록)

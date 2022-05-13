@@ -94,9 +94,9 @@ Proxy/infra | 개발 도메인과 배포 도메인 | [링크](https://github.com
 ## 프로젝트 3팀 회의록
 date | content | keyword
 -|-|-
-22-04-26 | [1주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3%EA%B8%B0-%EC%A0%9C-1%EC%B0%A8-%EC%A0%95%EA%B8%B0%ED%9A%8C%EC%9D%98) |
-22-05-02 | [2주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3%EA%B8%B0-%EC%A0%9C-2%EC%B0%A8-%EC%A0%95%EA%B8%B0%ED%9A%8C%EC%9D%98) |
-22-05-12 | [3주차 정기회의]
+22-04-26 | [1주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-1주차-정기회의)|
+22-05-02 | [2주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-2주차-정기회의) |
+22-05-12 | [3주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-3주차-정기회의) |
 ## 프로젝트 3팀 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-

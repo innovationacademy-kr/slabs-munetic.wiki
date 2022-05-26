@@ -98,7 +98,7 @@ date | content | keyword
 22-05-02 | [2주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-2주차-정기회의) |
 22-05-12 | [3주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-3주차-정기회의) |
 22-05-16 | [4주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-4주차-정기회의) |
-22-05-26 | [4주차 정기회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-4주차-마지막회의) |
+22-05-26 | [4주차 팀회의](https://github.com/innovationacademy-kr/slabs-munetic/wiki/3기-4주차-마지막회의) |
 ## 프로젝트 3팀 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-

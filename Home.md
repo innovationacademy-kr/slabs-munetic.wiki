@@ -102,3 +102,4 @@ date | content | keyword
 ## 프로젝트 3팀 관련 자료
 카테고리 | 내용 |링크
 :-|:-|:-
+기타 | 개발환경 적응 팁 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/개발환경-적응-팁)

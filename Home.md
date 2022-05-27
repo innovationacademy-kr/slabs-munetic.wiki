@@ -103,5 +103,5 @@ date | content | keyword
 카테고리 | 내용 |링크
 :-|:-|:-
 기타 | 개발환경 적응 팁 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/개발환경-적응-팁)
-
+docker | aws용량 부족 및 자동배포에러 해결법 | [링크](https://github.com/innovationacademy-kr/slabs-munetic/wiki/도커-용량부족-해결법(no-space,-자동배포불가-에러))
 ---
